@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"query\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"query\"]($2), $c); })"
         js_query :: Permissions -> GObject -> IO (JSVal, PermissionStatus)
 -- | <https://developer.mozilla.org/docs/Web/API/Permissions/query MDN Permissions.query documentation>
 query :: (MonadDOM m) => Permissions -> GObject -> m PermissionStatus

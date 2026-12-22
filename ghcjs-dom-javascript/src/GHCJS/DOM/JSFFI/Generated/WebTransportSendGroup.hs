@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getStats\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getStats\"](), $c); })"
         js_getStats :: WebTransportSendGroup -> IO (JSVal, WebTransportSendStreamStats)
 -- | <https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup/getStats MDN WebTransportSendGroup.getStats documentation>
 getStats :: (MonadDOM m) => WebTransportSendGroup -> m WebTransportSendStreamStats

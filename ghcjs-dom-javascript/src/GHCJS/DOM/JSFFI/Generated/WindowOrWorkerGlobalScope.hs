@@ -48,7 +48,7 @@ foreign import javascript safe "(($1, $2) => { return $1[\"clearTimeout\"]($2); 
 clearTimeout :: (MonadDOM m, IsWindowOrWorkerGlobalScope self) => self -> Maybe Int -> m ()
 clearTimeout self id = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal id) >>= \a2' -> js_clearTimeout ((Types.toWindowOrWorkerGlobalScope self)) a2')))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"fetch\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"fetch\"]($2, $3), $c); })"
         js_fetch :: WindowOrWorkerGlobalScope -> RequestInfo -> JSVal -> IO (JSVal, Response)
 -- | <https://fetch.spec.whatwg.org/#dom-global-fetch WindowOrWorkerGlobalScope.fetch specification>
 fetch :: (MonadDOM m, IsWindowOrWorkerGlobalScope self, IsRequestInfo input) => self -> input -> Maybe RequestInit -> m Response

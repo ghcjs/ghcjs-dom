@@ -40,7 +40,7 @@ foreign import javascript safe "(($1, $2) => { return $1[\"decode\"]($2); })"
 decode :: (MonadDOM m) => VideoDecoder -> EncodedVideoChunk -> m ()
 decode self chunk = liftDOM (void ((js_decode (self) (chunk))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"flush\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"flush\"](), $c); })"
         js_flush :: VideoDecoder -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/VideoDecoder/flush MDN VideoDecoder.flush documentation>
 flush :: (MonadDOM m) => VideoDecoder -> m ()
@@ -52,7 +52,7 @@ foreign import javascript safe "(($1) => { return $1[\"reset\"](); })"
 reset :: (MonadDOM m) => VideoDecoder -> m ()
 reset self = liftDOM (void ((js_reset (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"VideoDecoder\"][\"isConfigSupported\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"VideoDecoder\"][\"isConfigSupported\"]($1), $c); })"
         js_isConfigSupported :: VideoDecoderConfig -> IO (JSVal, VideoDecoderSupport)
 -- | <https://developer.mozilla.org/docs/Web/API/VideoDecoder/isConfigSupported_static MDN VideoDecoder.isConfigSupported documentation>
 isConfigSupported :: (MonadDOM m) => VideoDecoderConfig -> m VideoDecoderSupport

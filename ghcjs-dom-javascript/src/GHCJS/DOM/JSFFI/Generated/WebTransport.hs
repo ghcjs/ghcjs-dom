@@ -28,7 +28,7 @@ foreign import javascript safe "(($1, $2) => { return $1[\"close\"]($2); })"
 close :: (MonadDOM m) => WebTransport -> Maybe WebTransportCloseInfo -> m ()
 close self closeInfo = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal closeInfo) >>= \a2' -> js_close (self) a2')))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"createBidirectionalStream\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"createBidirectionalStream\"]($2), $c); })"
         js_createBidirectionalStream :: WebTransport -> JSVal -> IO (JSVal, WebTransportBidirectionalStream)
 -- | <https://developer.mozilla.org/docs/Web/API/WebTransport/createBidirectionalStream MDN WebTransport.createBidirectionalStream documentation>
 createBidirectionalStream :: (MonadDOM m) => WebTransport -> Maybe WebTransportSendStreamOptions -> m WebTransportBidirectionalStream
@@ -48,7 +48,7 @@ createSendGroup self = liftDOM ((js_createSendGroup (self)))
 createSendGroup_ :: (MonadDOM m) => WebTransport -> m ()
 createSendGroup_ self = liftDOM (void ((js_createSendGroup (self))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"createUnidirectionalStream\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"createUnidirectionalStream\"]($2), $c); })"
         js_createUnidirectionalStream :: WebTransport -> JSVal -> IO (JSVal, WebTransportSendStream)
 -- | <https://developer.mozilla.org/docs/Web/API/WebTransport/createUnidirectionalStream MDN WebTransport.createUnidirectionalStream documentation>
 createUnidirectionalStream :: (MonadDOM m) => WebTransport -> Maybe WebTransportSendStreamOptions -> m WebTransportSendStream
@@ -58,7 +58,7 @@ createUnidirectionalStream self options = liftDOM ((((P.maybe (P.return jsUndefi
 createUnidirectionalStream_ :: (MonadDOM m) => WebTransport -> Maybe WebTransportSendStreamOptions -> m ()
 createUnidirectionalStream_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_createUnidirectionalStream (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getStats\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getStats\"](), $c); })"
         js_getStats :: WebTransport -> IO (JSVal, WebTransportConnectionStats)
 -- | <https://developer.mozilla.org/docs/Web/API/WebTransport/getStats MDN WebTransport.getStats documentation>
 getStats :: (MonadDOM m) => WebTransport -> m WebTransportConnectionStats
@@ -68,7 +68,7 @@ getStats self = liftDOM (((js_getStats (self)) >>= checkPromiseResult))
 getStats_ :: (MonadDOM m) => WebTransport -> m ()
 getStats_ self = liftDOM (void (((js_getStats (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"ready\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"ready\"], $c); })"
         js_getReady :: WebTransport -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WebTransport/ready MDN WebTransport.ready documentation>
 getReady :: (MonadDOM m) => WebTransport -> m ()
@@ -146,13 +146,13 @@ foreign import javascript unsafe "(($1) => { return $1[\"protocol\"]; })"
 getProtocol :: (MonadDOM m, FromJSString result) => WebTransport -> m result
 getProtocol self = liftDOM ((fromJSString <$> (js_getProtocol (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"closed\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"closed\"], $c); })"
         js_getClosed :: WebTransport -> IO (JSVal, WebTransportCloseInfo)
 -- | <https://developer.mozilla.org/docs/Web/API/WebTransport/closed MDN WebTransport.closed documentation>
 getClosed :: (MonadDOM m) => WebTransport -> m WebTransportCloseInfo
 getClosed self = liftDOM (((js_getClosed (self)) >>= checkPromiseResult))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"draining\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"draining\"], $c); })"
         js_getDraining :: WebTransport -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WebTransport/draining MDN WebTransport.draining documentation>
 getDraining :: (MonadDOM m) => WebTransport -> m ()

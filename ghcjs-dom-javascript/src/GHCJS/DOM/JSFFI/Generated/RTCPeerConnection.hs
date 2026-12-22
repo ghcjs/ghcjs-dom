@@ -22,13 +22,13 @@ foreign import javascript safe "(($1) => { return new globalThis[\"RTCPeerConnec
 newRTCPeerConnection :: (MonadDOM m) => Maybe RTCConfiguration -> m RTCPeerConnection
 newRTCPeerConnection configuration = liftDOM (((P.maybe (P.return jsUndefined) toJSVal configuration) >>= \a1' -> js_newRTCPeerConnection a1'))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"addIceCandidate\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"addIceCandidate\"]($2), $c); })"
         js_addIceCandidate :: RTCPeerConnection -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/addIceCandidate MDN RTCPeerConnection.addIceCandidate documentation>
 addIceCandidate :: (MonadDOM m, IsRTCIceCandidateInit candidate) => RTCPeerConnection -> Maybe candidate -> m ()
 addIceCandidate self candidate = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal candidate) >>= \a2' -> js_addIceCandidate (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"addIceCandidate\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"addIceCandidate\"]($2, $3, $4), $c); })"
         js_addIceCandidateSuccessCallbackFailureCallback :: RTCPeerConnection -> RTCIceCandidateInit -> JSVal -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/addIceCandidate MDN RTCPeerConnection.addIceCandidate documentation>
 addIceCandidateSuccessCallbackFailureCallback :: (MonadDOM m, IsRTCIceCandidateInit candidate) => RTCPeerConnection -> candidate -> VoidFunction -> RTCPeerConnectionErrorCallback -> m ()
@@ -60,7 +60,7 @@ foreign import javascript safe "(($1) => { return $1[\"close\"](); })"
 close :: (MonadDOM m) => RTCPeerConnection -> m ()
 close self = liftDOM (void ((js_close (self))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"createAnswer\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"createAnswer\"]($2), $c); })"
         js_createAnswer :: RTCPeerConnection -> JSVal -> IO (JSVal, RTCSessionDescriptionInit)
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createAnswer MDN RTCPeerConnection.createAnswer documentation>
 createAnswer :: (MonadDOM m) => RTCPeerConnection -> Maybe RTCAnswerOptions -> m RTCSessionDescriptionInit
@@ -70,7 +70,7 @@ createAnswer self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal o
 createAnswer_ :: (MonadDOM m) => RTCPeerConnection -> Maybe RTCAnswerOptions -> m ()
 createAnswer_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_createAnswer (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"createAnswer\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"createAnswer\"]($2, $3), $c); })"
         js_createAnswerSuccessCallbackFailureCallback :: RTCPeerConnection -> JSVal -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createAnswer MDN RTCPeerConnection.createAnswer documentation>
 createAnswerSuccessCallbackFailureCallback :: (MonadDOM m) => RTCPeerConnection -> RTCSessionDescriptionCallback -> RTCPeerConnectionErrorCallback -> m ()
@@ -86,7 +86,7 @@ createDataChannel self label dataChannelDict = liftDOM (((P.maybe (P.return jsUn
 createDataChannel_ :: (MonadDOM m, ToJSString label) => RTCPeerConnection -> label -> Maybe RTCDataChannelInit -> m ()
 createDataChannel_ self label dataChannelDict = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal dataChannelDict) >>= \a3' -> js_createDataChannel (self) (toJSString label) a3')))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"createOffer\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"createOffer\"]($2), $c); })"
         js_createOffer :: RTCPeerConnection -> JSVal -> IO (JSVal, RTCSessionDescriptionInit)
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createOffer MDN RTCPeerConnection.createOffer documentation>
 createOffer :: (MonadDOM m) => RTCPeerConnection -> Maybe RTCOfferOptions -> m RTCSessionDescriptionInit
@@ -96,7 +96,7 @@ createOffer self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal op
 createOffer_ :: (MonadDOM m) => RTCPeerConnection -> Maybe RTCOfferOptions -> m ()
 createOffer_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_createOffer (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"createOffer\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"createOffer\"]($2, $3, $4), $c); })"
         js_createOfferSuccessCallbackFailureCallback :: RTCPeerConnection -> JSVal -> JSVal -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createOffer MDN RTCPeerConnection.createOffer documentation>
 createOfferSuccessCallbackFailureCallback :: (MonadDOM m) => RTCPeerConnection -> RTCSessionDescriptionCallback -> RTCPeerConnectionErrorCallback -> Maybe RTCOfferOptions -> m ()
@@ -132,7 +132,7 @@ getSenders self = liftDOM (((js_getSenders (self)) >>= fromJSValUnchecked))
 getSenders_ :: (MonadDOM m) => RTCPeerConnection -> m ()
 getSenders_ self = liftDOM (void ((js_getSenders (self))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getStats\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getStats\"]($2), $c); })"
         js_getStats :: RTCPeerConnection -> JSVal -> IO (JSVal, RTCStatsReport)
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/getStats MDN RTCPeerConnection.getStats documentation>
 getStats :: (MonadDOM m, IsMediaStreamTrack selector) => RTCPeerConnection -> Maybe selector -> m RTCStatsReport
@@ -170,31 +170,31 @@ foreign import javascript safe "(($1, $2) => { return $1[\"setConfiguration\"]($
 setConfiguration :: (MonadDOM m) => RTCPeerConnection -> Maybe RTCConfiguration -> m ()
 setConfiguration self configuration = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal configuration) >>= \a2' -> js_setConfiguration (self) a2')))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setLocalDescription\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setLocalDescription\"]($2), $c); })"
         js_setLocalDescription :: RTCPeerConnection -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setLocalDescription MDN RTCPeerConnection.setLocalDescription documentation>
 setLocalDescription :: (MonadDOM m) => RTCPeerConnection -> Maybe RTCLocalSessionDescriptionInit -> m ()
 setLocalDescription self description = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal description) >>= \a2' -> js_setLocalDescription (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"setLocalDescription\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"setLocalDescription\"]($2, $3, $4), $c); })"
         js_setLocalDescriptionSuccessCallbackFailureCallback :: RTCPeerConnection -> RTCLocalSessionDescriptionInit -> JSVal -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setLocalDescription MDN RTCPeerConnection.setLocalDescription documentation>
 setLocalDescriptionSuccessCallbackFailureCallback :: (MonadDOM m) => RTCPeerConnection -> RTCLocalSessionDescriptionInit -> VoidFunction -> RTCPeerConnectionErrorCallback -> m ()
 setLocalDescriptionSuccessCallbackFailureCallback self description successCallback failureCallback = liftDOM (void ((((toJSVal successCallback) >>= \a3' -> (toJSVal failureCallback) >>= \a4' -> js_setLocalDescriptionSuccessCallbackFailureCallback (self) (description) a3' a4') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setRemoteDescription\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setRemoteDescription\"]($2), $c); })"
         js_setRemoteDescription :: RTCPeerConnection -> RTCSessionDescriptionInit -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setRemoteDescription MDN RTCPeerConnection.setRemoteDescription documentation>
 setRemoteDescription :: (MonadDOM m) => RTCPeerConnection -> RTCSessionDescriptionInit -> m ()
 setRemoteDescription self description = liftDOM (void (((js_setRemoteDescription (self) (description)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"setRemoteDescription\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"setRemoteDescription\"]($2, $3, $4), $c); })"
         js_setRemoteDescriptionSuccessCallbackFailureCallback :: RTCPeerConnection -> RTCSessionDescriptionInit -> JSVal -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setRemoteDescription MDN RTCPeerConnection.setRemoteDescription documentation>
 setRemoteDescriptionSuccessCallbackFailureCallback :: (MonadDOM m) => RTCPeerConnection -> RTCSessionDescriptionInit -> VoidFunction -> RTCPeerConnectionErrorCallback -> m ()
 setRemoteDescriptionSuccessCallbackFailureCallback self description successCallback failureCallback = liftDOM (void ((((toJSVal successCallback) >>= \a3' -> (toJSVal failureCallback) >>= \a4' -> js_setRemoteDescriptionSuccessCallbackFailureCallback (self) (description) a3' a4') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"RTCPeerConnection\"][\"generateCertificate\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"RTCPeerConnection\"][\"generateCertificate\"]($1), $c); })"
         js_generateCertificate :: AlgorithmIdentifier -> IO (JSVal, RTCCertificate)
 -- | <https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/generateCertificate_static MDN RTCPeerConnection.generateCertificate documentation>
 generateCertificate :: (MonadDOM m, IsAlgorithmIdentifier keygenAlgorithm) => keygenAlgorithm -> m RTCCertificate

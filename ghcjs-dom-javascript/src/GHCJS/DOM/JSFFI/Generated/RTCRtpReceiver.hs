@@ -36,7 +36,7 @@ getParameters self = liftDOM ((js_getParameters (self)))
 getParameters_ :: (MonadDOM m) => RTCRtpReceiver -> m ()
 getParameters_ self = liftDOM (void ((js_getParameters (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getStats\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getStats\"](), $c); })"
         js_getStats :: RTCRtpReceiver -> IO (JSVal, RTCStatsReport)
 -- | <https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/getStats MDN RTCRtpReceiver.getStats documentation>
 getStats :: (MonadDOM m) => RTCRtpReceiver -> m RTCStatsReport

@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"isSameEntry\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"isSameEntry\"]($2), $c); })"
         js_isSameEntry :: FileSystemHandle -> FileSystemHandle -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/FileSystemHandle/isSameEntry MDN FileSystemHandle.isSameEntry documentation>
 isSameEntry :: (MonadDOM m, IsFileSystemHandle self, IsFileSystemHandle other) => self -> other -> m Bool

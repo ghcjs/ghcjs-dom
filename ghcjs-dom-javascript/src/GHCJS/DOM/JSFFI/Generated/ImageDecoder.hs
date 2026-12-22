@@ -28,7 +28,7 @@ foreign import javascript safe "(($1) => { return $1[\"close\"](); })"
 close :: (MonadDOM m) => ImageDecoder -> m ()
 close self = liftDOM (void ((js_close (self))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"decode\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"decode\"]($2), $c); })"
         js_decode :: ImageDecoder -> JSVal -> IO (JSVal, ImageDecodeResult)
 -- | <https://developer.mozilla.org/docs/Web/API/ImageDecoder/decode MDN ImageDecoder.decode documentation>
 decode :: (MonadDOM m) => ImageDecoder -> Maybe ImageDecodeOptions -> m ImageDecodeResult
@@ -44,7 +44,7 @@ foreign import javascript safe "(($1) => { return $1[\"reset\"](); })"
 reset :: (MonadDOM m) => ImageDecoder -> m ()
 reset self = liftDOM (void ((js_reset (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"ImageDecoder\"][\"isTypeSupported\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"ImageDecoder\"][\"isTypeSupported\"]($1), $c); })"
         js_isTypeSupported :: JSString -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/ImageDecoder/isTypeSupported_static MDN ImageDecoder.isTypeSupported documentation>
 isTypeSupported :: (MonadDOM m, ToJSString type') => type' -> m Bool
@@ -66,7 +66,7 @@ foreign import javascript unsafe "(($1) => { return $1[\"complete\"]; })"
 getComplete :: (MonadDOM m) => ImageDecoder -> m Bool
 getComplete self = liftDOM ((js_getComplete (self)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"completed\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"completed\"], $c); })"
         js_getCompleted :: ImageDecoder -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ImageDecoder/completed MDN ImageDecoder.completed documentation>
 getCompleted :: (MonadDOM m) => ImageDecoder -> m ()

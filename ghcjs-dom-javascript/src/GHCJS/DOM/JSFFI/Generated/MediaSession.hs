@@ -22,13 +22,13 @@ foreign import javascript safe "(($1, $2, $3) => { return $1[\"setActionHandler\
 setActionHandler :: (MonadDOM m) => MediaSession -> MediaSessionAction -> Maybe MediaSessionActionHandler -> m ()
 setActionHandler self action handler = liftDOM (void (((toJSVal action) >>= \a2' -> (toJSVal handler) >>= \a3' -> js_setActionHandler (self) a2' a3')))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setCameraActive\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setCameraActive\"]($2), $c); })"
         js_setCameraActive :: MediaSession -> Bool -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/MediaSession/setCameraActive MDN MediaSession.setCameraActive documentation>
 setCameraActive :: (MonadDOM m) => MediaSession -> Bool -> m ()
 setCameraActive self active = liftDOM (void (((js_setCameraActive (self) (active)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setMicrophoneActive\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setMicrophoneActive\"]($2), $c); })"
         js_setMicrophoneActive :: MediaSession -> Bool -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/MediaSession/setMicrophoneActive MDN MediaSession.setMicrophoneActive documentation>
 setMicrophoneActive :: (MonadDOM m) => MediaSession -> Bool -> m ()

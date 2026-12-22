@@ -28,13 +28,13 @@ foreign import javascript safe "(($1, $2, $3) => { return new globalThis[\"Offli
 newOfflineAudioContext :: (MonadDOM m) => Word -> Word -> Float -> m OfflineAudioContext
 newOfflineAudioContext numberOfChannels length sampleRate = liftDOM ((js_newOfflineAudioContext (numberOfChannels) (length) (sampleRate)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"resume\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"resume\"](), $c); })"
         js_resume :: OfflineAudioContext -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/OfflineAudioContext/resume MDN OfflineAudioContext.resume documentation>
 resume :: (MonadDOM m) => OfflineAudioContext -> m ()
 resume self = liftDOM (void (((js_resume (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"startRendering\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"startRendering\"]($2), $c); })"
         js_startRendering :: OfflineAudioContext -> JSVal -> IO (JSVal, AudioBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/OfflineAudioContext/startRendering MDN OfflineAudioContext.startRendering documentation>
 startRendering :: (MonadDOM m) => OfflineAudioContext -> Maybe Word -> m AudioBuffer
@@ -44,7 +44,7 @@ startRendering self chunkSize = liftDOM ((((toJSVal chunkSize) >>= \a2' -> js_st
 startRendering_ :: (MonadDOM m) => OfflineAudioContext -> Maybe Word -> m ()
 startRendering_ self chunkSize = liftDOM (void ((((toJSVal chunkSize) >>= \a2' -> js_startRendering (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"suspend\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"suspend\"]($2), $c); })"
         js_suspend :: OfflineAudioContext -> Double -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/OfflineAudioContext/suspend MDN OfflineAudioContext.suspend documentation>
 suspend :: (MonadDOM m) => OfflineAudioContext -> Double -> m ()

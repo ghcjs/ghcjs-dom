@@ -26,7 +26,7 @@ createSession self sessionType = liftDOM (((P.maybe (P.return jsUndefined) toJSV
 createSession_ :: (MonadDOM m) => MediaKeys -> Maybe MediaKeySessionType -> m ()
 createSession_ self sessionType = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal sessionType) >>= \a2' -> js_createSession (self) a2')))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getStatusForPolicy\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getStatusForPolicy\"]($2), $c); })"
         js_getStatusForPolicy :: MediaKeys -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaKeys/getStatusForPolicy MDN MediaKeys.getStatusForPolicy documentation>
 getStatusForPolicy :: (MonadDOM m) => MediaKeys -> Maybe MediaKeysPolicy -> m MediaKeyStatus
@@ -36,7 +36,7 @@ getStatusForPolicy self policy = liftDOM (((((P.maybe (P.return jsUndefined) toJ
 getStatusForPolicy_ :: (MonadDOM m) => MediaKeys -> Maybe MediaKeysPolicy -> m ()
 getStatusForPolicy_ self policy = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal policy) >>= \a2' -> js_getStatusForPolicy (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setServerCertificate\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setServerCertificate\"]($2), $c); })"
         js_setServerCertificate :: MediaKeys -> BufferSource -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaKeys/setServerCertificate MDN MediaKeys.setServerCertificate documentation>
 setServerCertificate :: (MonadDOM m, IsBufferSource serverCertificate) => MediaKeys -> serverCertificate -> m Bool

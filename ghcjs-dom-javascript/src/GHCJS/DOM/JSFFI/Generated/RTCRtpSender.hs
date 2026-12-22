@@ -26,7 +26,7 @@ getParameters self = liftDOM ((js_getParameters (self)))
 getParameters_ :: (MonadDOM m) => RTCRtpSender -> m ()
 getParameters_ self = liftDOM (void ((js_getParameters (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getStats\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getStats\"](), $c); })"
         js_getStats :: RTCRtpSender -> IO (JSVal, RTCStatsReport)
 -- | <https://developer.mozilla.org/docs/Web/API/RTCRtpSender/getStats MDN RTCRtpSender.getStats documentation>
 getStats :: (MonadDOM m) => RTCRtpSender -> m RTCStatsReport
@@ -36,13 +36,13 @@ getStats self = liftDOM (((js_getStats (self)) >>= checkPromiseResult))
 getStats_ :: (MonadDOM m) => RTCRtpSender -> m ()
 getStats_ self = liftDOM (void (((js_getStats (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"replaceTrack\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"replaceTrack\"]($2), $c); })"
         js_replaceTrack :: RTCRtpSender -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCRtpSender/replaceTrack MDN RTCRtpSender.replaceTrack documentation>
 replaceTrack :: (MonadDOM m, IsMediaStreamTrack withTrack) => RTCRtpSender -> Maybe withTrack -> m ()
 replaceTrack self withTrack = liftDOM (void ((((toJSVal withTrack) >>= \a2' -> js_replaceTrack (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"setParameters\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"setParameters\"]($2, $3), $c); })"
         js_setParameters :: RTCRtpSender -> RTCRtpSendParameters -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCRtpSender/setParameters MDN RTCRtpSender.setParameters documentation>
 setParameters :: (MonadDOM m) => RTCRtpSender -> RTCRtpSendParameters -> Maybe RTCSetParameterOptions -> m ()

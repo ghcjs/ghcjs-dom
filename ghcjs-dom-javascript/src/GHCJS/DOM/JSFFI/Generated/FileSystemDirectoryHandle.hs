@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"getDirectoryHandle\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"getDirectoryHandle\"]($2, $3), $c); })"
         js_getDirectoryHandle :: FileSystemDirectoryHandle -> JSString -> JSVal -> IO (JSVal, FileSystemDirectoryHandle)
 -- | <https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryHandle/getDirectoryHandle MDN FileSystemDirectoryHandle.getDirectoryHandle documentation>
 getDirectoryHandle :: (MonadDOM m, ToJSString name) => FileSystemDirectoryHandle -> name -> Maybe FileSystemGetDirectoryOptions -> m FileSystemDirectoryHandle
@@ -26,7 +26,7 @@ getDirectoryHandle self name options = liftDOM ((((P.maybe (P.return jsUndefined
 getDirectoryHandle_ :: (MonadDOM m, ToJSString name) => FileSystemDirectoryHandle -> name -> Maybe FileSystemGetDirectoryOptions -> m ()
 getDirectoryHandle_ self name options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_getDirectoryHandle (self) (toJSString name) a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"getFileHandle\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"getFileHandle\"]($2, $3), $c); })"
         js_getFileHandle :: FileSystemDirectoryHandle -> JSString -> JSVal -> IO (JSVal, FileSystemFileHandle)
 -- | <https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryHandle/getFileHandle MDN FileSystemDirectoryHandle.getFileHandle documentation>
 getFileHandle :: (MonadDOM m, ToJSString name) => FileSystemDirectoryHandle -> name -> Maybe FileSystemGetFileOptions -> m FileSystemFileHandle
@@ -36,13 +36,13 @@ getFileHandle self name options = liftDOM ((((P.maybe (P.return jsUndefined) toJ
 getFileHandle_ :: (MonadDOM m, ToJSString name) => FileSystemDirectoryHandle -> name -> Maybe FileSystemGetFileOptions -> m ()
 getFileHandle_ self name options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_getFileHandle (self) (toJSString name) a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"removeEntry\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"removeEntry\"]($2, $3), $c); })"
         js_removeEntry :: FileSystemDirectoryHandle -> JSString -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryHandle/removeEntry MDN FileSystemDirectoryHandle.removeEntry documentation>
 removeEntry :: (MonadDOM m, ToJSString name) => FileSystemDirectoryHandle -> name -> Maybe FileSystemRemoveOptions -> m ()
 removeEntry self name options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_removeEntry (self) (toJSString name) a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"resolve\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"resolve\"]($2), $c); })"
         js_resolve :: FileSystemDirectoryHandle -> FileSystemHandle -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryHandle/resolve MDN FileSystemDirectoryHandle.resolve documentation>
 resolve :: (MonadDOM m, IsFileSystemHandle possibleDescendant, FromJSString result) => FileSystemDirectoryHandle -> possibleDescendant -> m (Maybe [result])

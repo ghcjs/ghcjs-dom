@@ -36,7 +36,7 @@ toJSON self = liftDOM ((js_toJSON (self)))
 toJSON_ :: (MonadDOM m) => PublicKeyCredential -> m ()
 toJSON_ self = liftDOM (void ((js_toJSON (self))))
 
-foreign import javascript interruptible "(($c) => { return globalThis[\"PublicKeyCredential\"][\"getClientCapabilities\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($c) => { h$dom$awaitPromise(globalThis[\"PublicKeyCredential\"][\"getClientCapabilities\"](), $c); })"
         js_getClientCapabilities :: IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/getClientCapabilities_static MDN PublicKeyCredential.getClientCapabilities documentation>
 getClientCapabilities :: (MonadDOM m) => m (Record JSString JSVal)
@@ -46,7 +46,7 @@ getClientCapabilities = liftDOM ((((js_getClientCapabilities) >>= checkPromiseRe
 getClientCapabilities_ :: (MonadDOM m) => m ()
 getClientCapabilities_ = liftDOM (void (((js_getClientCapabilities) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($c) => { return globalThis[\"PublicKeyCredential\"][\"isConditionalMediationAvailable\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($c) => { h$dom$awaitPromise(globalThis[\"PublicKeyCredential\"][\"isConditionalMediationAvailable\"](), $c); })"
         js_isConditionalMediationAvailable :: IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/isConditionalMediationAvailable_static MDN PublicKeyCredential.isConditionalMediationAvailable documentation>
 isConditionalMediationAvailable :: (MonadDOM m) => m Bool
@@ -56,7 +56,7 @@ isConditionalMediationAvailable = liftDOM (((js_isConditionalMediationAvailable)
 isConditionalMediationAvailable_ :: (MonadDOM m) => m ()
 isConditionalMediationAvailable_ = liftDOM (void (((js_isConditionalMediationAvailable) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($c) => { return globalThis[\"PublicKeyCredential\"][\"isUserVerifyingPlatformAuthenticatorAvailable\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($c) => { h$dom$awaitPromise(globalThis[\"PublicKeyCredential\"][\"isUserVerifyingPlatformAuthenticatorAvailable\"](), $c); })"
         js_isUserVerifyingPlatformAuthenticatorAvailable :: IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/isUserVerifyingPlatformAuthenticatorAvailable_static MDN PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable documentation>
 isUserVerifyingPlatformAuthenticatorAvailable :: (MonadDOM m) => m Bool
@@ -86,19 +86,19 @@ parseRequestOptionsFromJSON options = liftDOM ((js_parseRequestOptionsFromJSON (
 parseRequestOptionsFromJSON_ :: (MonadDOM m) => PublicKeyCredentialRequestOptionsJSON -> m ()
 parseRequestOptionsFromJSON_ options = liftDOM (void ((js_parseRequestOptionsFromJSON (options))))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"PublicKeyCredential\"][\"signalAllAcceptedCredentials\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"PublicKeyCredential\"][\"signalAllAcceptedCredentials\"]($1), $c); })"
         js_signalAllAcceptedCredentials :: AllAcceptedCredentialsOptions -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/signalAllAcceptedCredentials_static MDN PublicKeyCredential.signalAllAcceptedCredentials documentation>
 signalAllAcceptedCredentials :: (MonadDOM m) => AllAcceptedCredentialsOptions -> m ()
 signalAllAcceptedCredentials options = liftDOM (void (((js_signalAllAcceptedCredentials (options)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"PublicKeyCredential\"][\"signalCurrentUserDetails\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"PublicKeyCredential\"][\"signalCurrentUserDetails\"]($1), $c); })"
         js_signalCurrentUserDetails :: CurrentUserDetailsOptions -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/signalCurrentUserDetails_static MDN PublicKeyCredential.signalCurrentUserDetails documentation>
 signalCurrentUserDetails :: (MonadDOM m) => CurrentUserDetailsOptions -> m ()
 signalCurrentUserDetails options = liftDOM (void (((js_signalCurrentUserDetails (options)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"PublicKeyCredential\"][\"signalUnknownCredential\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"PublicKeyCredential\"][\"signalUnknownCredential\"]($1), $c); })"
         js_signalUnknownCredential :: UnknownCredentialOptions -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/signalUnknownCredential_static MDN PublicKeyCredential.signalUnknownCredential documentation>
 signalUnknownCredential :: (MonadDOM m) => UnknownCredentialOptions -> m ()

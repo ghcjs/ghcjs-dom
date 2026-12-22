@@ -22,7 +22,7 @@ foreign import javascript safe "(($1, $2, $3) => { return new globalThis[\"FontF
 newFontFace :: (MonadDOM m, ToJSString family', IsPushMessageDataInit source) => family' -> source -> Maybe FontFaceDescriptors -> m FontFace
 newFontFace family' source descriptors = liftDOM (((P.maybe (P.return jsUndefined) toJSVal descriptors) >>= \a3' -> js_newFontFace (toJSString family') (Types.toPushMessageDataInit source) a3'))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"load\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"load\"](), $c); })"
         js_load :: FontFace -> IO (JSVal, FontFace)
 -- | <https://developer.mozilla.org/docs/Web/API/FontFace/load MDN FontFace.load documentation>
 load :: (MonadDOM m) => FontFace -> m FontFace
@@ -170,7 +170,7 @@ foreign import javascript unsafe "(($1) => { return $1[\"status\"]; })"
 getStatus :: (MonadDOM m) => FontFace -> m FontFaceLoadStatus
 getStatus self = liftDOM (((js_getStatus (self)) >>= fromJSValUnchecked))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"loaded\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"loaded\"], $c); })"
         js_getLoaded :: FontFace -> IO (JSVal, FontFace)
 -- | <https://developer.mozilla.org/docs/Web/API/FontFace/loaded MDN FontFace.loaded documentation>
 getLoaded :: (MonadDOM m) => FontFace -> m FontFace

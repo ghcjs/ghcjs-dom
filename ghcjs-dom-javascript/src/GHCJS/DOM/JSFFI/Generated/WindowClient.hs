@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"focus\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"focus\"](), $c); })"
         js_focus :: WindowClient -> IO (JSVal, WindowClient)
 -- | <https://developer.mozilla.org/docs/Web/API/WindowClient/focus MDN WindowClient.focus documentation>
 focus :: (MonadDOM m) => WindowClient -> m WindowClient
@@ -26,7 +26,7 @@ focus self = liftDOM (((js_focus (self)) >>= checkPromiseResult))
 focus_ :: (MonadDOM m) => WindowClient -> m ()
 focus_ self = liftDOM (void (((js_focus (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"navigate\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"navigate\"]($2), $c); })"
         js_navigate :: WindowClient -> JSString -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/WindowClient/navigate MDN WindowClient.navigate documentation>
 navigate :: (MonadDOM m, ToJSString url) => WindowClient -> url -> m (Maybe WindowClient)

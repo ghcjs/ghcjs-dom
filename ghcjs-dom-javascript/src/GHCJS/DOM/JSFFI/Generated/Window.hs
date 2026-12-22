@@ -200,7 +200,7 @@ foreign import javascript safe "(($1, $2, $3) => { return $1[\"resizeTo\"]($2, $
 resizeTo :: (MonadDOM m) => Window -> Int -> Int -> m ()
 resizeTo self width height = liftDOM (void ((js_resizeTo (self) (width) (height))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"scroll\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"scroll\"]($2), $c); })"
         js_scrollOpt :: Window -> JSVal -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Window/scroll MDN Window.scroll documentation>
 scrollOpt :: (MonadDOM m) => Window -> Maybe ScrollToOptions -> m ScrollResult
@@ -210,7 +210,7 @@ scrollOpt self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal opti
 scrollOpt_ :: (MonadDOM m) => Window -> Maybe ScrollToOptions -> m ()
 scrollOpt_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_scrollOpt (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"scroll\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"scroll\"]($2, $3), $c); })"
         js_scroll :: Window -> Double -> Double -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Window/scroll MDN Window.scroll documentation>
 scroll :: (MonadDOM m) => Window -> Double -> Double -> m ScrollResult
@@ -220,7 +220,7 @@ scroll self x y = liftDOM (((js_scroll (self) (x) (y)) >>= checkPromiseResult))
 scroll_ :: (MonadDOM m) => Window -> Double -> Double -> m ()
 scroll_ self x y = liftDOM (void (((js_scroll (self) (x) (y)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"scrollBy\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"scrollBy\"]($2), $c); })"
         js_scrollByOpt :: Window -> JSVal -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Window/scrollBy MDN Window.scrollBy documentation>
 scrollByOpt :: (MonadDOM m) => Window -> Maybe ScrollToOptions -> m ScrollResult
@@ -230,7 +230,7 @@ scrollByOpt self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal op
 scrollByOpt_ :: (MonadDOM m) => Window -> Maybe ScrollToOptions -> m ()
 scrollByOpt_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_scrollByOpt (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"scrollBy\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"scrollBy\"]($2, $3), $c); })"
         js_scrollBy :: Window -> Double -> Double -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Window/scrollBy MDN Window.scrollBy documentation>
 scrollBy :: (MonadDOM m) => Window -> Double -> Double -> m ScrollResult
@@ -240,7 +240,7 @@ scrollBy self x y = liftDOM (((js_scrollBy (self) (x) (y)) >>= checkPromiseResul
 scrollBy_ :: (MonadDOM m) => Window -> Double -> Double -> m ()
 scrollBy_ self x y = liftDOM (void (((js_scrollBy (self) (x) (y)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"scrollTo\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"scrollTo\"]($2), $c); })"
         js_scrollToOpt :: Window -> JSVal -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Window/scrollTo MDN Window.scrollTo documentation>
 scrollToOpt :: (MonadDOM m) => Window -> Maybe ScrollToOptions -> m ScrollResult
@@ -250,7 +250,7 @@ scrollToOpt self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal op
 scrollToOpt_ :: (MonadDOM m) => Window -> Maybe ScrollToOptions -> m ()
 scrollToOpt_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_scrollToOpt (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"scrollTo\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"scrollTo\"]($2, $3), $c); })"
         js_scrollTo :: Window -> Double -> Double -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Window/scrollTo MDN Window.scrollTo documentation>
 scrollTo :: (MonadDOM m) => Window -> Double -> Double -> m ScrollResult

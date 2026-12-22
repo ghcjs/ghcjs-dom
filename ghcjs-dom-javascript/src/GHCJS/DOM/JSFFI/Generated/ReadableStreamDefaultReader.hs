@@ -22,7 +22,7 @@ foreign import javascript safe "(($1) => { return new globalThis[\"ReadableStrea
 newReadableStreamDefaultReader :: (MonadDOM m, IsReadableStream stream) => stream -> m ReadableStreamDefaultReader
 newReadableStreamDefaultReader stream = liftDOM ((js_newReadableStreamDefaultReader (Types.toReadableStream stream)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"read\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"read\"](), $c); })"
         js_read :: ReadableStreamDefaultReader -> IO (JSVal, ReadableStreamReadResult)
 -- | <https://developer.mozilla.org/docs/Web/API/ReadableStreamDefaultReader/read MDN ReadableStreamDefaultReader.read documentation>
 read :: (MonadDOM m) => ReadableStreamDefaultReader -> m ReadableStreamReadResult

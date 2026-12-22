@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"create\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"create\"]($2), $c); })"
         js_create :: CredentialsContainer -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/CredentialsContainer/create MDN CredentialsContainer.create documentation>
 create :: (MonadDOM m) => CredentialsContainer -> Maybe CredentialCreationOptions -> m (Maybe Credential)
@@ -34,7 +34,7 @@ createUnsafe self options = liftDOM ((((((P.maybe (P.return jsUndefined) toJSVal
 createUnchecked :: (MonadDOM m) => CredentialsContainer -> Maybe CredentialCreationOptions -> m Credential
 createUnchecked self options = liftDOM ((pFromJSVal <$> (((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_create (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"get\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"get\"]($2), $c); })"
         js_get :: CredentialsContainer -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/CredentialsContainer/get MDN CredentialsContainer.get documentation>
 get :: (MonadDOM m) => CredentialsContainer -> Maybe CredentialRequestOptions -> m (Maybe Credential)
@@ -52,13 +52,13 @@ getUnsafe self options = liftDOM ((((((P.maybe (P.return jsUndefined) toJSVal op
 getUnchecked :: (MonadDOM m) => CredentialsContainer -> Maybe CredentialRequestOptions -> m Credential
 getUnchecked self options = liftDOM ((pFromJSVal <$> (((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_get (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"preventSilentAccess\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"preventSilentAccess\"](), $c); })"
         js_preventSilentAccess :: CredentialsContainer -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/CredentialsContainer/preventSilentAccess MDN CredentialsContainer.preventSilentAccess documentation>
 preventSilentAccess :: (MonadDOM m) => CredentialsContainer -> m ()
 preventSilentAccess self = liftDOM (void (((js_preventSilentAccess (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"store\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"store\"]($2), $c); })"
         js_store :: CredentialsContainer -> Credential -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/CredentialsContainer/store MDN CredentialsContainer.store documentation>
 store :: (MonadDOM m, IsCredential credential) => CredentialsContainer -> credential -> m ()

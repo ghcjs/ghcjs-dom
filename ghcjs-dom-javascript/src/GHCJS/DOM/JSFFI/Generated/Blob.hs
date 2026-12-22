@@ -22,7 +22,7 @@ foreign import javascript safe "(($1, $2) => { return new globalThis[\"Blob\"]($
 newBlob :: (MonadDOM m, IsBlobPart blobParts, IsBlobPropertyBag options) => Maybe [blobParts] -> Maybe options -> m Blob
 newBlob blobParts options = liftDOM (((P.maybe (P.return jsUndefined) toJSVal blobParts) >>= \a1' -> (P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_newBlob a1' a2'))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"arrayBuffer\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"arrayBuffer\"](), $c); })"
         js_arrayBuffer :: Blob -> IO (JSVal, ArrayBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/Blob/arrayBuffer MDN Blob.arrayBuffer documentation>
 arrayBuffer :: (MonadDOM m, IsBlob self) => self -> m ArrayBuffer
@@ -32,7 +32,7 @@ arrayBuffer self = liftDOM (((js_arrayBuffer ((Types.toBlob self))) >>= checkPro
 arrayBuffer_ :: (MonadDOM m, IsBlob self) => self -> m ()
 arrayBuffer_ self = liftDOM (void (((js_arrayBuffer ((Types.toBlob self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"bytes\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"bytes\"](), $c); })"
         js_bytes :: Blob -> IO (JSVal, Uint8Array)
 -- | <https://developer.mozilla.org/docs/Web/API/Blob/bytes MDN Blob.bytes documentation>
 bytes :: (MonadDOM m, IsBlob self) => self -> m Uint8Array
@@ -62,7 +62,7 @@ stream self = liftDOM ((js_stream ((Types.toBlob self))))
 stream_ :: (MonadDOM m, IsBlob self) => self -> m ()
 stream_ self = liftDOM (void ((js_stream ((Types.toBlob self)))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"text\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"text\"](), $c); })"
         js_text :: Blob -> IO (JSVal, JSString)
 -- | <https://developer.mozilla.org/docs/Web/API/Blob/text MDN Blob.text documentation>
 text :: (MonadDOM m, IsBlob self, FromJSString result) => self -> m result

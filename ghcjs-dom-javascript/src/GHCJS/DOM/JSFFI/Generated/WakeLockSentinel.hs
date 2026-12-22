@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"release\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"release\"](), $c); })"
         js_release :: WakeLockSentinel -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WakeLockSentinel/release MDN WakeLockSentinel.release documentation>
 release :: (MonadDOM m) => WakeLockSentinel -> m ()

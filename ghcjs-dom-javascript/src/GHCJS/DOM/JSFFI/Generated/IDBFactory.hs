@@ -26,7 +26,7 @@ cmp self first second = liftDOM ((js_cmp (self) (first) (second)))
 cmp_ :: (MonadDOM m) => IDBFactory -> JSVal -> JSVal -> m ()
 cmp_ self first second = liftDOM (void ((js_cmp (self) (first) (second))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"databases\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"databases\"](), $c); })"
         js_databases :: IDBFactory -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/IDBFactory/databases MDN IDBFactory.databases documentation>
 databases :: (MonadDOM m) => IDBFactory -> m [IDBDatabaseInfo]

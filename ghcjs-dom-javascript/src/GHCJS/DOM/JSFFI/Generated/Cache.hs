@@ -16,19 +16,19 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"add\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"add\"]($2), $c); })"
         js_add :: Cache -> RequestInfo -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Cache/add MDN Cache.add documentation>
 add :: (MonadDOM m, IsRequestInfo request) => Cache -> request -> m ()
 add self request = liftDOM (void (((js_add (self) (Types.toRequestInfo request)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"addAll\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"addAll\"]($2), $c); })"
         js_addAll :: Cache -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Cache/addAll MDN Cache.addAll documentation>
 addAll :: (MonadDOM m, IsRequestInfo requests) => Cache -> [requests] -> m ()
 addAll self requests = liftDOM (void ((((toJSVal requests) >>= \a2' -> js_addAll (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"delete\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"delete\"]($2, $3), $c); })"
         js_delete :: Cache -> RequestInfo -> JSVal -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/Cache/delete MDN Cache.delete documentation>
 delete :: (MonadDOM m, IsRequestInfo request, IsCacheQueryOptions options) => Cache -> request -> Maybe options -> m Bool
@@ -38,7 +38,7 @@ delete self request options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal
 delete_ :: (MonadDOM m, IsRequestInfo request, IsCacheQueryOptions options) => Cache -> request -> Maybe options -> m ()
 delete_ self request options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_delete (self) (Types.toRequestInfo request) a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"keys\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"keys\"]($2, $3), $c); })"
         js_keys :: Cache -> JSVal -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Cache/keys MDN Cache.keys documentation>
 keys :: (MonadDOM m, IsRequestInfo request, IsCacheQueryOptions options) => Cache -> Maybe request -> Maybe options -> m [Request]
@@ -48,7 +48,7 @@ keys self request options = liftDOM (((((P.maybe (P.return jsUndefined) toJSVal 
 keys_ :: (MonadDOM m, IsRequestInfo request, IsCacheQueryOptions options) => Cache -> Maybe request -> Maybe options -> m ()
 keys_ self request options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal request) >>= \a2' -> (P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_keys (self) a2' a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"match\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"match\"]($2, $3), $c); })"
         js_match :: Cache -> RequestInfo -> JSVal -> IO (JSVal, ResponseOrUndefined)
 -- | <https://developer.mozilla.org/docs/Web/API/Cache/match MDN Cache.match documentation>
 match :: (MonadDOM m, IsRequestInfo request, IsCacheQueryOptions options) => Cache -> request -> Maybe options -> m ResponseOrUndefined
@@ -58,7 +58,7 @@ match self request options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal 
 match_ :: (MonadDOM m, IsRequestInfo request, IsCacheQueryOptions options) => Cache -> request -> Maybe options -> m ()
 match_ self request options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_match (self) (Types.toRequestInfo request) a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"matchAll\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"matchAll\"]($2, $3), $c); })"
         js_matchAll :: Cache -> JSVal -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Cache/matchAll MDN Cache.matchAll documentation>
 matchAll :: (MonadDOM m, IsRequestInfo request, IsCacheQueryOptions options) => Cache -> Maybe request -> Maybe options -> m [Response]
@@ -68,7 +68,7 @@ matchAll self request options = liftDOM (((((P.maybe (P.return jsUndefined) toJS
 matchAll_ :: (MonadDOM m, IsRequestInfo request, IsCacheQueryOptions options) => Cache -> Maybe request -> Maybe options -> m ()
 matchAll_ self request options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal request) >>= \a2' -> (P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_matchAll (self) a2' a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"put\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"put\"]($2, $3), $c); })"
         js_put :: Cache -> RequestInfo -> Response -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Cache/put MDN Cache.put documentation>
 put :: (MonadDOM m, IsRequestInfo request) => Cache -> request -> Response -> m ()

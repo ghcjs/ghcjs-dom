@@ -16,13 +16,13 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"close\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"close\"](), $c); })"
         js_close :: SerialPort -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/SerialPort/close MDN SerialPort.close documentation>
 close :: (MonadDOM m) => SerialPort -> m ()
 close self = liftDOM (void (((js_close (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"forget\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"forget\"](), $c); })"
         js_forget :: SerialPort -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/SerialPort/forget MDN SerialPort.forget documentation>
 forget :: (MonadDOM m) => SerialPort -> m ()
@@ -38,7 +38,7 @@ getInfo self = liftDOM ((js_getInfo (self)))
 getInfo_ :: (MonadDOM m) => SerialPort -> m ()
 getInfo_ self = liftDOM (void ((js_getInfo (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getSignals\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getSignals\"](), $c); })"
         js_getSignals :: SerialPort -> IO (JSVal, SerialInputSignals)
 -- | <https://developer.mozilla.org/docs/Web/API/SerialPort/getSignals MDN SerialPort.getSignals documentation>
 getSignals :: (MonadDOM m) => SerialPort -> m SerialInputSignals
@@ -48,13 +48,13 @@ getSignals self = liftDOM (((js_getSignals (self)) >>= checkPromiseResult))
 getSignals_ :: (MonadDOM m) => SerialPort -> m ()
 getSignals_ self = liftDOM (void (((js_getSignals (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"open\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"open\"]($2), $c); })"
         js_open :: SerialPort -> SerialOptions -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/SerialPort/open MDN SerialPort.open documentation>
 open :: (MonadDOM m) => SerialPort -> SerialOptions -> m ()
 open self options = liftDOM (void (((js_open (self) (options)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setSignals\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setSignals\"]($2), $c); })"
         js_setSignals :: SerialPort -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/SerialPort/setSignals MDN SerialPort.setSignals documentation>
 setSignals :: (MonadDOM m) => SerialPort -> Maybe SerialOutputSignals -> m ()

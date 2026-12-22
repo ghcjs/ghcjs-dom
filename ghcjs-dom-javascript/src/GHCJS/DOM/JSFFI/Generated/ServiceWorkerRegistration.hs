@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getNotifications\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getNotifications\"]($2), $c); })"
         js_getNotifications :: ServiceWorkerRegistration -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/getNotifications MDN ServiceWorkerRegistration.getNotifications documentation>
 getNotifications :: (MonadDOM m) => ServiceWorkerRegistration -> Maybe GetNotificationOptions -> m [Notification]
@@ -26,13 +26,13 @@ getNotifications self filter = liftDOM (((((P.maybe (P.return jsUndefined) toJSV
 getNotifications_ :: (MonadDOM m) => ServiceWorkerRegistration -> Maybe GetNotificationOptions -> m ()
 getNotifications_ self filter = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal filter) >>= \a2' -> js_getNotifications (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"showNotification\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"showNotification\"]($2, $3), $c); })"
         js_showNotification :: ServiceWorkerRegistration -> JSString -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/showNotification MDN ServiceWorkerRegistration.showNotification documentation>
 showNotification :: (MonadDOM m, ToJSString title) => ServiceWorkerRegistration -> title -> Maybe NotificationOptions -> m ()
 showNotification self title options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_showNotification (self) (toJSString title) a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"unregister\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"unregister\"](), $c); })"
         js_unregister :: ServiceWorkerRegistration -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/unregister MDN ServiceWorkerRegistration.unregister documentation>
 unregister :: (MonadDOM m) => ServiceWorkerRegistration -> m Bool
@@ -42,7 +42,7 @@ unregister self = liftDOM (((js_unregister (self)) >>= checkPromiseResult))
 unregister_ :: (MonadDOM m) => ServiceWorkerRegistration -> m ()
 unregister_ self = liftDOM (void (((js_unregister (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"update\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"update\"](), $c); })"
         js_update :: ServiceWorkerRegistration -> IO (JSVal, ServiceWorkerRegistration)
 -- | <https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/update MDN ServiceWorkerRegistration.update documentation>
 update :: (MonadDOM m) => ServiceWorkerRegistration -> m ServiceWorkerRegistration

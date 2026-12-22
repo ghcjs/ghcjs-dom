@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getRegistration\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getRegistration\"]($2), $c); })"
         js_getRegistration :: ServiceWorkerContainer -> (Optional JSString) -> IO (JSVal, ServiceWorkerRegistrationOrUndefined)
 -- | <https://developer.mozilla.org/docs/Web/API/ServiceWorkerContainer/getRegistration MDN ServiceWorkerContainer.getRegistration documentation>
 getRegistration :: (MonadDOM m, ToJSString clientURL) => ServiceWorkerContainer -> Maybe clientURL -> m ServiceWorkerRegistrationOrUndefined
@@ -26,7 +26,7 @@ getRegistration self clientURL = liftDOM (((js_getRegistration (self) (toOptiona
 getRegistration_ :: (MonadDOM m, ToJSString clientURL) => ServiceWorkerContainer -> Maybe clientURL -> m ()
 getRegistration_ self clientURL = liftDOM (void (((js_getRegistration (self) (toOptionalJSString clientURL)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getRegistrations\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getRegistrations\"](), $c); })"
         js_getRegistrations :: ServiceWorkerContainer -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/ServiceWorkerContainer/getRegistrations MDN ServiceWorkerContainer.getRegistrations documentation>
 getRegistrations :: (MonadDOM m) => ServiceWorkerContainer -> m [ServiceWorkerRegistration]
@@ -36,7 +36,7 @@ getRegistrations self = liftDOM ((((js_getRegistrations (self)) >>= checkPromise
 getRegistrations_ :: (MonadDOM m) => ServiceWorkerContainer -> m ()
 getRegistrations_ self = liftDOM (void (((js_getRegistrations (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"register\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"register\"]($2, $3), $c); })"
         js_register :: ServiceWorkerContainer -> TrustedScriptURLOrString -> JSVal -> IO (JSVal, ServiceWorkerRegistration)
 -- | <https://developer.mozilla.org/docs/Web/API/ServiceWorkerContainer/register MDN ServiceWorkerContainer.register documentation>
 register :: (MonadDOM m, IsTrustedScriptURLOrString scriptURL) => ServiceWorkerContainer -> scriptURL -> Maybe RegistrationOptions -> m ServiceWorkerRegistration
@@ -66,7 +66,7 @@ getControllerUnsafe self = liftDOM ((((js_getController (self)) >>= fromJSValUnc
 getControllerUnchecked :: (MonadDOM m) => ServiceWorkerContainer -> m ServiceWorker
 getControllerUnchecked self = liftDOM ((pFromJSVal <$> (js_getController (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"ready\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"ready\"], $c); })"
         js_getReady :: ServiceWorkerContainer -> IO (JSVal, ServiceWorkerRegistration)
 -- | <https://developer.mozilla.org/docs/Web/API/ServiceWorkerContainer/ready MDN ServiceWorkerContainer.ready documentation>
 getReady :: (MonadDOM m) => ServiceWorkerContainer -> m ServiceWorkerRegistration

@@ -22,7 +22,7 @@ foreign import javascript safe "(($1, $2) => { return new globalThis[\"Clipboard
 newClipboardItem :: (MonadDOM m) => (Record JSString JSVal) -> Maybe ClipboardItemOptions -> m ClipboardItem
 newClipboardItem items options = liftDOM (((toJSVal items) >>= \a1' -> (P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_newClipboardItem a1' a2'))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getType\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getType\"]($2), $c); })"
         js_getType :: ClipboardItem -> JSString -> IO (JSVal, Blob)
 -- | <https://developer.mozilla.org/docs/Web/API/ClipboardItem/getType MDN ClipboardItem.getType documentation>
 getType :: (MonadDOM m, ToJSString type') => ClipboardItem -> type' -> m Blob

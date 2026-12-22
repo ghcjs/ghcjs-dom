@@ -22,13 +22,13 @@ foreign import javascript safe "(($1) => { return new globalThis[\"WritableStrea
 newWritableStreamDefaultWriter :: (MonadDOM m, IsWritableStream stream) => stream -> m WritableStreamDefaultWriter
 newWritableStreamDefaultWriter stream = liftDOM ((js_newWritableStreamDefaultWriter (Types.toWritableStream stream)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"abort\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"abort\"]($2), $c); })"
         js_abort :: WritableStreamDefaultWriter -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WritableStreamDefaultWriter/abort MDN WritableStreamDefaultWriter.abort documentation>
 abort :: (MonadDOM m, IsWritableStreamDefaultWriter self) => self -> JSVal -> m ()
 abort self reason = liftDOM (void (((js_abort ((Types.toWritableStreamDefaultWriter self)) (reason)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"close\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"close\"](), $c); })"
         js_close :: WritableStreamDefaultWriter -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WritableStreamDefaultWriter/close MDN WritableStreamDefaultWriter.close documentation>
 close :: (MonadDOM m, IsWritableStreamDefaultWriter self) => self -> m ()
@@ -40,13 +40,13 @@ foreign import javascript safe "(($1) => { return $1[\"releaseLock\"](); })"
 releaseLock :: (MonadDOM m, IsWritableStreamDefaultWriter self) => self -> m ()
 releaseLock self = liftDOM (void ((js_releaseLock ((Types.toWritableStreamDefaultWriter self)))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"write\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"write\"]($2), $c); })"
         js_write :: WritableStreamDefaultWriter -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WritableStreamDefaultWriter/write MDN WritableStreamDefaultWriter.write documentation>
 write :: (MonadDOM m, IsWritableStreamDefaultWriter self) => self -> JSVal -> m ()
 write self chunk = liftDOM (void (((js_write ((Types.toWritableStreamDefaultWriter self)) (chunk)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"closed\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"closed\"], $c); })"
         js_getClosed :: WritableStreamDefaultWriter -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WritableStreamDefaultWriter/closed MDN WritableStreamDefaultWriter.closed documentation>
 getClosed :: (MonadDOM m, IsWritableStreamDefaultWriter self) => self -> m ()
@@ -66,7 +66,7 @@ getDesiredSizeUnsafe self = liftDOM ((((js_getDesiredSize ((Types.toWritableStre
 getDesiredSizeUnchecked :: (MonadDOM m, IsWritableStreamDefaultWriter self) => self -> m Double
 getDesiredSizeUnchecked self = liftDOM ((pFromJSVal <$> (js_getDesiredSize ((Types.toWritableStreamDefaultWriter self)))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"ready\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"ready\"], $c); })"
         js_getReady :: WritableStreamDefaultWriter -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WritableStreamDefaultWriter/ready MDN WritableStreamDefaultWriter.ready documentation>
 getReady :: (MonadDOM m, IsWritableStreamDefaultWriter self) => self -> m ()

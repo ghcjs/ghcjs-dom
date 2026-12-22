@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"decodingInfo\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"decodingInfo\"]($2), $c); })"
         js_decodingInfo :: MediaCapabilities -> MediaDecodingConfiguration -> IO (JSVal, MediaCapabilitiesDecodingInfo)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaCapabilities/decodingInfo MDN MediaCapabilities.decodingInfo documentation>
 decodingInfo :: (MonadDOM m) => MediaCapabilities -> MediaDecodingConfiguration -> m MediaCapabilitiesDecodingInfo
@@ -26,7 +26,7 @@ decodingInfo self configuration = liftDOM (((js_decodingInfo (self) (configurati
 decodingInfo_ :: (MonadDOM m) => MediaCapabilities -> MediaDecodingConfiguration -> m ()
 decodingInfo_ self configuration = liftDOM (void (((js_decodingInfo (self) (configuration)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"encodingInfo\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"encodingInfo\"]($2), $c); })"
         js_encodingInfo :: MediaCapabilities -> MediaEncodingConfiguration -> IO (JSVal, MediaCapabilitiesEncodingInfo)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaCapabilities/encodingInfo MDN MediaCapabilities.encodingInfo documentation>
 encodingInfo :: (MonadDOM m) => MediaCapabilities -> MediaEncodingConfiguration -> m MediaCapabilitiesEncodingInfo

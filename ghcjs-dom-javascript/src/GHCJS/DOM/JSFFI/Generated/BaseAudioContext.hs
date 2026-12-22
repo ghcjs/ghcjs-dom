@@ -196,7 +196,7 @@ createWaveShaper self = liftDOM ((js_createWaveShaper ((Types.toBaseAudioContext
 createWaveShaper_ :: (MonadDOM m, IsBaseAudioContext self) => self -> m ()
 createWaveShaper_ self = liftDOM (void ((js_createWaveShaper ((Types.toBaseAudioContext self)))))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"decodeAudioData\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"decodeAudioData\"]($2, $3, $4), $c); })"
         js_decodeAudioData :: BaseAudioContext -> ArrayBuffer -> JSVal -> JSVal -> IO (JSVal, AudioBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/BaseAudioContext/decodeAudioData MDN BaseAudioContext.decodeAudioData documentation>
 decodeAudioData :: (MonadDOM m, IsBaseAudioContext self, IsArrayBuffer audioData) => self -> audioData -> Maybe DecodeSuccessCallback -> Maybe DecodeErrorCallback -> m AudioBuffer

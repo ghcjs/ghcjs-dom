@@ -66,7 +66,7 @@ createComputePipeline self descriptor = liftDOM ((js_createComputePipeline (self
 createComputePipeline_ :: (MonadDOM m) => GPUDevice -> GPUComputePipelineDescriptor -> m ()
 createComputePipeline_ self descriptor = liftDOM (void ((js_createComputePipeline (self) (descriptor))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"createComputePipelineAsync\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"createComputePipelineAsync\"]($2), $c); })"
         js_createComputePipelineAsync :: GPUDevice -> GPUComputePipelineDescriptor -> IO (JSVal, GPUComputePipeline)
 -- | <https://developer.mozilla.org/docs/Web/API/GPUDevice/createComputePipelineAsync MDN GPUDevice.createComputePipelineAsync documentation>
 createComputePipelineAsync :: (MonadDOM m) => GPUDevice -> GPUComputePipelineDescriptor -> m GPUComputePipeline
@@ -116,7 +116,7 @@ createRenderPipeline self descriptor = liftDOM ((js_createRenderPipeline (self) 
 createRenderPipeline_ :: (MonadDOM m) => GPUDevice -> GPURenderPipelineDescriptor -> m ()
 createRenderPipeline_ self descriptor = liftDOM (void ((js_createRenderPipeline (self) (descriptor))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"createRenderPipelineAsync\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"createRenderPipelineAsync\"]($2), $c); })"
         js_createRenderPipelineAsync :: GPUDevice -> GPURenderPipelineDescriptor -> IO (JSVal, GPURenderPipeline)
 -- | <https://developer.mozilla.org/docs/Web/API/GPUDevice/createRenderPipelineAsync MDN GPUDevice.createRenderPipelineAsync documentation>
 createRenderPipelineAsync :: (MonadDOM m) => GPUDevice -> GPURenderPipelineDescriptor -> m GPURenderPipeline
@@ -172,7 +172,7 @@ importExternalTexture self descriptor = liftDOM ((js_importExternalTexture (self
 importExternalTexture_ :: (MonadDOM m) => GPUDevice -> GPUExternalTextureDescriptor -> m ()
 importExternalTexture_ self descriptor = liftDOM (void ((js_importExternalTexture (self) (descriptor))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"popErrorScope\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"popErrorScope\"](), $c); })"
         js_popErrorScope :: GPUDevice -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/GPUDevice/popErrorScope MDN GPUDevice.popErrorScope documentation>
 popErrorScope :: (MonadDOM m) => GPUDevice -> m (Maybe GPUError)
@@ -220,7 +220,7 @@ foreign import javascript unsafe "(($1) => { return $1[\"queue\"]; })"
 getQueue :: (MonadDOM m) => GPUDevice -> m GPUQueue
 getQueue self = liftDOM ((js_getQueue (self)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"lost\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"lost\"], $c); })"
         js_getLost :: GPUDevice -> IO (JSVal, GPUDeviceLostInfo)
 -- | <https://developer.mozilla.org/docs/Web/API/GPUDevice/lost MDN GPUDevice.lost documentation>
 getLost :: (MonadDOM m) => GPUDevice -> m GPUDeviceLostInfo

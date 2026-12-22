@@ -32,7 +32,7 @@ getMappedRange self offset size = liftDOM (((P.maybe (P.return jsUndefined) toJS
 getMappedRange_ :: (MonadDOM m) => GPUBuffer -> Maybe Word53 -> Maybe Word53 -> m ()
 getMappedRange_ self offset size = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal offset) >>= \a2' -> (P.maybe (P.return jsUndefined) toJSVal size) >>= \a3' -> js_getMappedRange (self) a2' a3')))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"mapAsync\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"mapAsync\"]($2, $3, $4), $c); })"
         js_mapAsync :: GPUBuffer -> Word -> JSVal -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/GPUBuffer/mapAsync MDN GPUBuffer.mapAsync documentation>
 mapAsync :: (MonadDOM m) => GPUBuffer -> Word -> Maybe Word53 -> Maybe Word53 -> m ()

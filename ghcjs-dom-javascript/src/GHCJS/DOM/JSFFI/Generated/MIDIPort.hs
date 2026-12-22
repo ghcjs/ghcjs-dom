@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"close\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"close\"](), $c); })"
         js_close :: MIDIPort -> IO (JSVal, MIDIPort)
 -- | <https://developer.mozilla.org/docs/Web/API/MIDIPort/close MDN MIDIPort.close documentation>
 close :: (MonadDOM m, IsMIDIPort self) => self -> m MIDIPort
@@ -26,7 +26,7 @@ close self = liftDOM (((js_close ((Types.toMIDIPort self))) >>= checkPromiseResu
 close_ :: (MonadDOM m, IsMIDIPort self) => self -> m ()
 close_ self = liftDOM (void (((js_close ((Types.toMIDIPort self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"open\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"open\"](), $c); })"
         js_open :: MIDIPort -> IO (JSVal, MIDIPort)
 -- | <https://developer.mozilla.org/docs/Web/API/MIDIPort/open MDN MIDIPort.open documentation>
 open :: (MonadDOM m, IsMIDIPort self) => self -> m MIDIPort

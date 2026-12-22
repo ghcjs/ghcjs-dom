@@ -34,7 +34,7 @@ foreign import javascript unsafe "(($1) => { return $1[\"request\"]; })"
 getRequest :: (MonadDOM m) => FetchEvent -> m Request
 getRequest self = liftDOM ((js_getRequest (self)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"preloadResponse\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"preloadResponse\"], $c); })"
         js_getPreloadResponse :: FetchEvent -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/FetchEvent/preloadResponse MDN FetchEvent.preloadResponse documentation>
 getPreloadResponse :: (MonadDOM m) => FetchEvent -> m JSVal
@@ -52,7 +52,7 @@ foreign import javascript unsafe "(($1) => { return $1[\"resultingClientId\"]; }
 getResultingClientId :: (MonadDOM m, FromJSString result) => FetchEvent -> m result
 getResultingClientId self = liftDOM ((fromJSString <$> (js_getResultingClientId (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"handled\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"handled\"], $c); })"
         js_getHandled :: FetchEvent -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/FetchEvent/handled MDN FetchEvent.handled documentation>
 getHandled :: (MonadDOM m) => FetchEvent -> m ()

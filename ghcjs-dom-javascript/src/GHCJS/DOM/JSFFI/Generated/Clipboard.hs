@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"read\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"read\"]($2), $c); })"
         js_read :: Clipboard -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Clipboard/read MDN Clipboard.read documentation>
 read :: (MonadDOM m) => Clipboard -> Maybe ClipboardUnsanitizedFormats -> m [ClipboardItem]
@@ -26,7 +26,7 @@ read self formats = liftDOM (((((P.maybe (P.return jsUndefined) toJSVal formats)
 read_ :: (MonadDOM m) => Clipboard -> Maybe ClipboardUnsanitizedFormats -> m ()
 read_ self formats = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal formats) >>= \a2' -> js_read (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"readText\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"readText\"](), $c); })"
         js_readText :: Clipboard -> IO (JSVal, JSString)
 -- | <https://developer.mozilla.org/docs/Web/API/Clipboard/readText MDN Clipboard.readText documentation>
 readText :: (MonadDOM m, FromJSString result) => Clipboard -> m result
@@ -36,13 +36,13 @@ readText self = liftDOM ((fromJSString <$> ((js_readText (self)) >>= checkPromis
 readText_ :: (MonadDOM m) => Clipboard -> m ()
 readText_ self = liftDOM (void (((js_readText (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"write\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"write\"]($2), $c); })"
         js_write :: Clipboard -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Clipboard/write MDN Clipboard.write documentation>
 write :: (MonadDOM m) => Clipboard -> [ClipboardItem] -> m ()
 write self data' = liftDOM (void ((((toJSVal data') >>= \a2' -> js_write (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"writeText\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"writeText\"]($2), $c); })"
         js_writeText :: Clipboard -> JSString -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Clipboard/writeText MDN Clipboard.writeText documentation>
 writeText :: (MonadDOM m, ToJSString data') => Clipboard -> data' -> m ()

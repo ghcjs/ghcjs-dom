@@ -16,19 +16,19 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"close\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"close\"](), $c); })"
         js_close :: MediaKeySession -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/MediaKeySession/close MDN MediaKeySession.close documentation>
 close :: (MonadDOM m) => MediaKeySession -> m ()
 close self = liftDOM (void (((js_close (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"generateRequest\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"generateRequest\"]($2, $3), $c); })"
         js_generateRequest :: MediaKeySession -> JSString -> BufferSource -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/MediaKeySession/generateRequest MDN MediaKeySession.generateRequest documentation>
 generateRequest :: (MonadDOM m, ToJSString initDataType, IsBufferSource initData) => MediaKeySession -> initDataType -> initData -> m ()
 generateRequest self initDataType initData = liftDOM (void (((js_generateRequest (self) (toJSString initDataType) (Types.toBufferSource initData)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"load\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"load\"]($2), $c); })"
         js_load :: MediaKeySession -> JSString -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaKeySession/load MDN MediaKeySession.load documentation>
 load :: (MonadDOM m, ToJSString sessionId) => MediaKeySession -> sessionId -> m Bool
@@ -38,13 +38,13 @@ load self sessionId = liftDOM (((js_load (self) (toJSString sessionId)) >>= chec
 load_ :: (MonadDOM m, ToJSString sessionId) => MediaKeySession -> sessionId -> m ()
 load_ self sessionId = liftDOM (void (((js_load (self) (toJSString sessionId)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"remove\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"remove\"](), $c); })"
         js_remove :: MediaKeySession -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/MediaKeySession/remove MDN MediaKeySession.remove documentation>
 remove :: (MonadDOM m) => MediaKeySession -> m ()
 remove self = liftDOM (void (((js_remove (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"update\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"update\"]($2), $c); })"
         js_update :: MediaKeySession -> BufferSource -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/MediaKeySession/update MDN MediaKeySession.update documentation>
 update :: (MonadDOM m, IsBufferSource response) => MediaKeySession -> response -> m ()
@@ -62,7 +62,7 @@ foreign import javascript unsafe "(($1) => { return $1[\"expiration\"]; })"
 getExpiration :: (MonadDOM m) => MediaKeySession -> m Double
 getExpiration self = liftDOM ((js_getExpiration (self)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"closed\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"closed\"], $c); })"
         js_getClosed :: MediaKeySession -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaKeySession/closed MDN MediaKeySession.closed documentation>
 getClosed :: (MonadDOM m) => MediaKeySession -> m MediaKeySessionClosedReason

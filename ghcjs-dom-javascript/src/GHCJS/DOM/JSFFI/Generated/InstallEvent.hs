@@ -22,7 +22,7 @@ foreign import javascript safe "(($1, $2) => { return new globalThis[\"InstallEv
 newInstallEvent :: (MonadDOM m, ToJSString type', IsExtendableEventInit eventInitDict) => type' -> Maybe eventInitDict -> m InstallEvent
 newInstallEvent type' eventInitDict = liftDOM (((P.maybe (P.return jsUndefined) toJSVal eventInitDict) >>= \a2' -> js_newInstallEvent (toJSString type') a2'))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"addRoutes\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"addRoutes\"]($2), $c); })"
         js_addRoutes :: InstallEvent -> RouterRuleOrSequenceRouterRule -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/InstallEvent/addRoutes MDN InstallEvent.addRoutes documentation>
 addRoutes :: (MonadDOM m, IsRouterRuleOrSequenceRouterRule rules) => InstallEvent -> rules -> m ()

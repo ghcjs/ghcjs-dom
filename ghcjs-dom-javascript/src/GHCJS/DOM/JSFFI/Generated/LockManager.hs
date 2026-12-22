@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"query\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"query\"](), $c); })"
         js_query :: LockManager -> IO (JSVal, LockManagerSnapshot)
 -- | <https://developer.mozilla.org/docs/Web/API/LockManager/query MDN LockManager.query documentation>
 query :: (MonadDOM m) => LockManager -> m LockManagerSnapshot
@@ -26,7 +26,7 @@ query self = liftDOM (((js_query (self)) >>= checkPromiseResult))
 query_ :: (MonadDOM m) => LockManager -> m ()
 query_ self = liftDOM (void (((js_query (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"request\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"request\"]($2, $3), $c); })"
         js_request :: LockManager -> JSString -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/LockManager/request MDN LockManager.request documentation>
 request :: (MonadDOM m, ToJSString name) => LockManager -> name -> LockGrantedCallback -> m JSVal
@@ -36,7 +36,7 @@ request self name callback' = liftDOM ((((toJSVal callback') >>= \a3' -> js_requ
 request_ :: (MonadDOM m, ToJSString name) => LockManager -> name -> LockGrantedCallback -> m ()
 request_ self name callback' = liftDOM (void ((((toJSVal callback') >>= \a3' -> js_request (self) (toJSString name) a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"request\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"request\"]($2, $3, $4), $c); })"
         js_requestOptions :: LockManager -> JSString -> LockOptions -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/LockManager/request MDN LockManager.request documentation>
 requestOptions :: (MonadDOM m, ToJSString name) => LockManager -> name -> LockOptions -> LockGrantedCallback -> m JSVal

@@ -40,7 +40,7 @@ foreign import javascript safe "(($1, $2) => { return $1[\"encode\"]($2); })"
 encode :: (MonadDOM m) => AudioEncoder -> AudioData -> m ()
 encode self data' = liftDOM (void ((js_encode (self) (data'))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"flush\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"flush\"](), $c); })"
         js_flush :: AudioEncoder -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/AudioEncoder/flush MDN AudioEncoder.flush documentation>
 flush :: (MonadDOM m) => AudioEncoder -> m ()
@@ -52,7 +52,7 @@ foreign import javascript safe "(($1) => { return $1[\"reset\"](); })"
 reset :: (MonadDOM m) => AudioEncoder -> m ()
 reset self = liftDOM (void ((js_reset (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"AudioEncoder\"][\"isConfigSupported\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"AudioEncoder\"][\"isConfigSupported\"]($1), $c); })"
         js_isConfigSupported :: AudioEncoderConfig -> IO (JSVal, AudioEncoderSupport)
 -- | <https://developer.mozilla.org/docs/Web/API/AudioEncoder/isConfigSupported_static MDN AudioEncoder.isConfigSupported documentation>
 isConfigSupported :: (MonadDOM m) => AudioEncoderConfig -> m AudioEncoderSupport

@@ -16,19 +16,19 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"disable\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"disable\"](), $c); })"
         js_disable :: NavigationPreloadManager -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/NavigationPreloadManager/disable MDN NavigationPreloadManager.disable documentation>
 disable :: (MonadDOM m) => NavigationPreloadManager -> m ()
 disable self = liftDOM (void (((js_disable (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"enable\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"enable\"](), $c); })"
         js_enable :: NavigationPreloadManager -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/NavigationPreloadManager/enable MDN NavigationPreloadManager.enable documentation>
 enable :: (MonadDOM m) => NavigationPreloadManager -> m ()
 enable self = liftDOM (void (((js_enable (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getState\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getState\"](), $c); })"
         js_getState :: NavigationPreloadManager -> IO (JSVal, NavigationPreloadState)
 -- | <https://developer.mozilla.org/docs/Web/API/NavigationPreloadManager/getState MDN NavigationPreloadManager.getState documentation>
 getState :: (MonadDOM m) => NavigationPreloadManager -> m NavigationPreloadState
@@ -38,7 +38,7 @@ getState self = liftDOM (((js_getState (self)) >>= checkPromiseResult))
 getState_ :: (MonadDOM m) => NavigationPreloadManager -> m ()
 getState_ self = liftDOM (void (((js_getState (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setHeaderValue\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setHeaderValue\"]($2), $c); })"
         js_setHeaderValue :: NavigationPreloadManager -> JSString -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/NavigationPreloadManager/setHeaderValue MDN NavigationPreloadManager.setHeaderValue documentation>
 setHeaderValue :: (MonadDOM m, ToJSString value) => NavigationPreloadManager -> value -> m ()

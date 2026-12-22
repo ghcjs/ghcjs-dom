@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"ready\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"ready\"], $c); })"
         js_getReady :: ImageTrackList -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ImageTrackList/ready MDN ImageTrackList.ready documentation>
 getReady :: (MonadDOM m) => ImageTrackList -> m ()

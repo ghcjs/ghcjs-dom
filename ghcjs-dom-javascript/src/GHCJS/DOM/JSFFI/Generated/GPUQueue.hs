@@ -22,7 +22,7 @@ foreign import javascript safe "(($1, $2, $3, $4) => { return $1[\"copyExternalI
 copyExternalImageToTexture :: (MonadDOM m, IsGPUExtent3D copySize) => GPUQueue -> GPUCopyExternalImageSourceInfo -> GPUCopyExternalImageDestInfo -> copySize -> m ()
 copyExternalImageToTexture self source destination copySize = liftDOM (void ((js_copyExternalImageToTexture (self) (source) (destination) (Types.toGPUExtent3D copySize))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"onSubmittedWorkDone\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"onSubmittedWorkDone\"](), $c); })"
         js_onSubmittedWorkDone :: GPUQueue -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/GPUQueue/onSubmittedWorkDone MDN GPUQueue.onSubmittedWorkDone documentation>
 onSubmittedWorkDone :: (MonadDOM m) => GPUQueue -> m ()

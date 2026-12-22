@@ -44,7 +44,7 @@ toJSON self = liftDOM ((js_toJSON (self)))
 toJSON_ :: (MonadDOM m) => PushSubscription -> m ()
 toJSON_ self = liftDOM (void ((js_toJSON (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"unsubscribe\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"unsubscribe\"](), $c); })"
         js_unsubscribe :: PushSubscription -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/PushSubscription/unsubscribe MDN PushSubscription.unsubscribe documentation>
 unsubscribe :: (MonadDOM m) => PushSubscription -> m Bool

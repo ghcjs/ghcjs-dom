@@ -16,13 +16,13 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"claim\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"claim\"](), $c); })"
         js_claim :: Clients -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Clients/claim MDN Clients.claim documentation>
 claim :: (MonadDOM m) => Clients -> m ()
 claim self = liftDOM (void (((js_claim (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"get\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"get\"]($2), $c); })"
         js_get :: Clients -> JSString -> IO (JSVal, ClientOrUndefined)
 -- | <https://developer.mozilla.org/docs/Web/API/Clients/get MDN Clients.get documentation>
 get :: (MonadDOM m, ToJSString id) => Clients -> id -> m ClientOrUndefined
@@ -32,7 +32,7 @@ get self id = liftDOM (((js_get (self) (toJSString id)) >>= checkPromiseResult))
 get_ :: (MonadDOM m, ToJSString id) => Clients -> id -> m ()
 get_ self id = liftDOM (void (((js_get (self) (toJSString id)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"matchAll\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"matchAll\"]($2), $c); })"
         js_matchAll :: Clients -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Clients/matchAll MDN Clients.matchAll documentation>
 matchAll :: (MonadDOM m) => Clients -> Maybe ClientQueryOptions -> m [Client]
@@ -42,7 +42,7 @@ matchAll self options = liftDOM (((((P.maybe (P.return jsUndefined) toJSVal opti
 matchAll_ :: (MonadDOM m) => Clients -> Maybe ClientQueryOptions -> m ()
 matchAll_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_matchAll (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"openWindow\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"openWindow\"]($2), $c); })"
         js_openWindow :: Clients -> JSString -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Clients/openWindow MDN Clients.openWindow documentation>
 openWindow :: (MonadDOM m, ToJSString url) => Clients -> url -> m (Maybe WindowClient)

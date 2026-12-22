@@ -16,19 +16,19 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"cancelWatchAvailability\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"cancelWatchAvailability\"]($2), $c); })"
         js_cancelWatchAvailability :: RemotePlayback -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RemotePlayback/cancelWatchAvailability MDN RemotePlayback.cancelWatchAvailability documentation>
 cancelWatchAvailability :: (MonadDOM m) => RemotePlayback -> Maybe Int -> m ()
 cancelWatchAvailability self id = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal id) >>= \a2' -> js_cancelWatchAvailability (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"prompt\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"prompt\"](), $c); })"
         js_prompt :: RemotePlayback -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RemotePlayback/prompt MDN RemotePlayback.prompt documentation>
 prompt :: (MonadDOM m) => RemotePlayback -> m ()
 prompt self = liftDOM (void (((js_prompt (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"watchAvailability\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"watchAvailability\"]($2), $c); })"
         js_watchAvailability :: RemotePlayback -> JSVal -> IO (JSVal, Int)
 -- | <https://developer.mozilla.org/docs/Web/API/RemotePlayback/watchAvailability MDN RemotePlayback.watchAvailability documentation>
 watchAvailability :: (MonadDOM m) => RemotePlayback -> RemotePlaybackAvailabilityCallback -> m Int

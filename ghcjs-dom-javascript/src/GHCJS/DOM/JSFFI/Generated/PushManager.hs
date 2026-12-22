@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getSubscription\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getSubscription\"](), $c); })"
         js_getSubscription :: PushManager -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/PushManager/getSubscription MDN PushManager.getSubscription documentation>
 getSubscription :: (MonadDOM m) => PushManager -> m (Maybe PushSubscription)
@@ -34,7 +34,7 @@ getSubscriptionUnsafe self = liftDOM (((((js_getSubscription (self)) >>= checkPr
 getSubscriptionUnchecked :: (MonadDOM m) => PushManager -> m PushSubscription
 getSubscriptionUnchecked self = liftDOM ((pFromJSVal <$> ((js_getSubscription (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"permissionState\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"permissionState\"]($2), $c); })"
         js_permissionState :: PushManager -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/PushManager/permissionState MDN PushManager.permissionState documentation>
 permissionState :: (MonadDOM m) => PushManager -> Maybe PushSubscriptionOptionsInit -> m PermissionState
@@ -44,7 +44,7 @@ permissionState self options = liftDOM (((((P.maybe (P.return jsUndefined) toJSV
 permissionState_ :: (MonadDOM m) => PushManager -> Maybe PushSubscriptionOptionsInit -> m ()
 permissionState_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_permissionState (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"subscribe\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"subscribe\"]($2), $c); })"
         js_subscribe :: PushManager -> JSVal -> IO (JSVal, PushSubscription)
 -- | <https://developer.mozilla.org/docs/Web/API/PushManager/subscribe MDN PushManager.subscribe documentation>
 subscribe :: (MonadDOM m) => PushManager -> Maybe PushSubscriptionOptionsInit -> m PushSubscription

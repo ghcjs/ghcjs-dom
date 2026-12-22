@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setStatus\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setStatus\"]($2), $c); })"
         js_setStatus :: NavigatorLogin -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/NavigatorLogin/setStatus MDN NavigatorLogin.setStatus documentation>
 setStatus :: (MonadDOM m) => NavigatorLogin -> LoginStatus -> m ()

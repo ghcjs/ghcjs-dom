@@ -28,13 +28,13 @@ foreign import javascript safe "(($1, $2) => { return new globalThis[\"WritableS
 newWritableStream' :: (MonadDOM m) => Maybe GObject -> Maybe QueuingStrategy -> m WritableStream
 newWritableStream' underlyingSink strategy = liftDOM (((P.maybe (P.return jsUndefined) toJSVal underlyingSink) >>= \a1' -> (P.maybe (P.return jsUndefined) toJSVal strategy) >>= \a2' -> js_newWritableStream' a1' a2'))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"abort\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"abort\"]($2), $c); })"
         js_abort :: WritableStream -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WritableStream/abort MDN WritableStream.abort documentation>
 abort :: (MonadDOM m, IsWritableStream self) => self -> JSVal -> m ()
 abort self reason = liftDOM (void (((js_abort ((Types.toWritableStream self)) (reason)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"close\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"close\"](), $c); })"
         js_close :: WritableStream -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/WritableStream/close MDN WritableStream.close documentation>
 close :: (MonadDOM m, IsWritableStream self) => self -> m ()

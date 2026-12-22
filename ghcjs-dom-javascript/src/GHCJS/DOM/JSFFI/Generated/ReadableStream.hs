@@ -22,7 +22,7 @@ foreign import javascript safe "(($1, $2) => { return new globalThis[\"ReadableS
 newReadableStream :: (MonadDOM m) => Maybe GObject -> Maybe QueuingStrategy -> m ReadableStream
 newReadableStream underlyingSource strategy = liftDOM (((P.maybe (P.return jsUndefined) toJSVal underlyingSource) >>= \a1' -> (P.maybe (P.return jsUndefined) toJSVal strategy) >>= \a2' -> js_newReadableStream a1' a2'))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"cancel\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"cancel\"]($2), $c); })"
         js_cancel :: ReadableStream -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ReadableStream/cancel MDN ReadableStream.cancel documentation>
 cancel :: (MonadDOM m, IsReadableStream self) => self -> JSVal -> m ()
@@ -48,7 +48,7 @@ pipeThrough self transform options = liftDOM (((P.maybe (P.return jsUndefined) t
 pipeThrough_ :: (MonadDOM m, IsReadableStream self) => self -> ReadableWritablePair -> Maybe StreamPipeOptions -> m ()
 pipeThrough_ self transform options = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_pipeThrough ((Types.toReadableStream self)) (transform) a3')))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"pipeTo\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"pipeTo\"]($2, $3), $c); })"
         js_pipeTo :: ReadableStream -> WritableStream -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ReadableStream/pipeTo MDN ReadableStream.pipeTo documentation>
 pipeTo :: (MonadDOM m, IsReadableStream self, IsWritableStream destination) => self -> destination -> Maybe StreamPipeOptions -> m ()

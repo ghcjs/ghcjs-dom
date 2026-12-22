@@ -32,7 +32,7 @@ getVideoPlaybackQuality self = liftDOM ((js_getVideoPlaybackQuality (self)))
 getVideoPlaybackQuality_ :: (MonadDOM m) => HTMLVideoElement -> m ()
 getVideoPlaybackQuality_ self = liftDOM (void ((js_getVideoPlaybackQuality (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"requestPictureInPicture\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"requestPictureInPicture\"](), $c); })"
         js_requestPictureInPicture :: HTMLVideoElement -> IO (JSVal, PictureInPictureWindow)
 -- | <https://developer.mozilla.org/docs/Web/API/HTMLVideoElement/requestPictureInPicture MDN HTMLVideoElement.requestPictureInPicture documentation>
 requestPictureInPicture :: (MonadDOM m) => HTMLVideoElement -> m PictureInPictureWindow

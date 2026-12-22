@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"request\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"request\"]($2), $c); })"
         js_request :: WakeLock -> JSVal -> IO (JSVal, WakeLockSentinel)
 -- | <https://developer.mozilla.org/docs/Web/API/WakeLock/request MDN WakeLock.request documentation>
 request :: (MonadDOM m) => WakeLock -> Maybe WakeLockType -> m WakeLockSentinel

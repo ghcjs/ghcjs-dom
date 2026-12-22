@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"applyConstraints\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"applyConstraints\"]($2), $c); })"
         js_applyConstraints :: MediaStreamTrack -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/MediaStreamTrack/applyConstraints MDN MediaStreamTrack.applyConstraints documentation>
 applyConstraints :: (MonadDOM m, IsMediaStreamTrack self) => self -> Maybe MediaTrackConstraints -> m ()

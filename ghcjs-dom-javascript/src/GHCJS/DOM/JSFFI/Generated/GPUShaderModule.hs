@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getCompilationInfo\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getCompilationInfo\"](), $c); })"
         js_getCompilationInfo :: GPUShaderModule -> IO (JSVal, GPUCompilationInfo)
 -- | <https://developer.mozilla.org/docs/Web/API/GPUShaderModule/getCompilationInfo MDN GPUShaderModule.getCompilationInfo documentation>
 getCompilationInfo :: (MonadDOM m) => GPUShaderModule -> m GPUCompilationInfo

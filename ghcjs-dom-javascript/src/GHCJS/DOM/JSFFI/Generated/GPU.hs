@@ -26,7 +26,7 @@ getPreferredCanvasFormat self = liftDOM (((js_getPreferredCanvasFormat (self)) >
 getPreferredCanvasFormat_ :: (MonadDOM m) => GPU -> m ()
 getPreferredCanvasFormat_ self = liftDOM (void ((js_getPreferredCanvasFormat (self))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"requestAdapter\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"requestAdapter\"]($2), $c); })"
         js_requestAdapter :: GPU -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/GPU/requestAdapter MDN GPU.requestAdapter documentation>
 requestAdapter :: (MonadDOM m) => GPU -> Maybe GPURequestAdapterOptions -> m (Maybe GPUAdapter)

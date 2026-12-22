@@ -28,13 +28,13 @@ foreign import javascript unsafe "(($1) => { return $1[\"from\"]; })"
 getFrom :: (MonadDOM m) => NavigationTransition -> m NavigationHistoryEntry
 getFrom self = liftDOM ((js_getFrom (self)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"committed\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"committed\"], $c); })"
         js_getCommitted :: NavigationTransition -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/NavigationTransition/committed MDN NavigationTransition.committed documentation>
 getCommitted :: (MonadDOM m) => NavigationTransition -> m ()
 getCommitted self = liftDOM (void (((js_getCommitted (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"finished\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"finished\"], $c); })"
         js_getFinished :: NavigationTransition -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/NavigationTransition/finished MDN NavigationTransition.finished documentation>
 getFinished :: (MonadDOM m) => NavigationTransition -> m ()

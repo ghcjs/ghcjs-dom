@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($c) => { return globalThis[\"Credential\"][\"isConditionalMediationAvailable\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($c) => { h$dom$awaitPromise(globalThis[\"Credential\"][\"isConditionalMediationAvailable\"](), $c); })"
         js_isConditionalMediationAvailable :: IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/Credential/isConditionalMediationAvailable_static MDN Credential.isConditionalMediationAvailable documentation>
 isConditionalMediationAvailable :: (MonadDOM m) => m Bool

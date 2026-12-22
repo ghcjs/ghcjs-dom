@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"estimate\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"estimate\"](), $c); })"
         js_estimate :: StorageManager -> IO (JSVal, StorageEstimate)
 -- | <https://developer.mozilla.org/docs/Web/API/StorageManager/estimate MDN StorageManager.estimate documentation>
 estimate :: (MonadDOM m) => StorageManager -> m StorageEstimate
@@ -26,7 +26,7 @@ estimate self = liftDOM (((js_estimate (self)) >>= checkPromiseResult))
 estimate_ :: (MonadDOM m) => StorageManager -> m ()
 estimate_ self = liftDOM (void (((js_estimate (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getDirectory\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getDirectory\"](), $c); })"
         js_getDirectory :: StorageManager -> IO (JSVal, FileSystemDirectoryHandle)
 -- | <https://developer.mozilla.org/docs/Web/API/StorageManager/getDirectory MDN StorageManager.getDirectory documentation>
 getDirectory :: (MonadDOM m) => StorageManager -> m FileSystemDirectoryHandle
@@ -36,7 +36,7 @@ getDirectory self = liftDOM (((js_getDirectory (self)) >>= checkPromiseResult))
 getDirectory_ :: (MonadDOM m) => StorageManager -> m ()
 getDirectory_ self = liftDOM (void (((js_getDirectory (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"persist\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"persist\"](), $c); })"
         js_persist :: StorageManager -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/StorageManager/persist MDN StorageManager.persist documentation>
 persist :: (MonadDOM m) => StorageManager -> m Bool
@@ -46,7 +46,7 @@ persist self = liftDOM (((js_persist (self)) >>= checkPromiseResult))
 persist_ :: (MonadDOM m) => StorageManager -> m ()
 persist_ self = liftDOM (void (((js_persist (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"persisted\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"persisted\"](), $c); })"
         js_persisted :: StorageManager -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/StorageManager/persisted MDN StorageManager.persisted documentation>
 persisted :: (MonadDOM m) => StorageManager -> m Bool

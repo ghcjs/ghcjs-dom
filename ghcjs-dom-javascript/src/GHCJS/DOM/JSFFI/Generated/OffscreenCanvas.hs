@@ -22,7 +22,7 @@ foreign import javascript safe "(($1, $2) => { return new globalThis[\"Offscreen
 newOffscreenCanvas :: (MonadDOM m) => Word53 -> Word53 -> m OffscreenCanvas
 newOffscreenCanvas width height = liftDOM (((toJSVal width) >>= \a1' -> (toJSVal height) >>= \a2' -> js_newOffscreenCanvas a1' a2'))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"convertToBlob\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"convertToBlob\"]($2), $c); })"
         js_convertToBlob :: OffscreenCanvas -> JSVal -> IO (JSVal, Blob)
 -- | <https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/convertToBlob MDN OffscreenCanvas.convertToBlob documentation>
 convertToBlob :: (MonadDOM m) => OffscreenCanvas -> Maybe ImageEncodeOptions -> m Blob

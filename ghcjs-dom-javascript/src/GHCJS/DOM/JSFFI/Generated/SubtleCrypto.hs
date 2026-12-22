@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"decrypt\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"decrypt\"]($2, $3, $4), $c); })"
         js_decrypt :: SubtleCrypto -> AlgorithmIdentifier -> CryptoKey -> BufferSource -> IO (JSVal, ArrayBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt MDN SubtleCrypto.decrypt documentation>
 decrypt :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource data') => SubtleCrypto -> algorithm -> CryptoKey -> data' -> m ArrayBuffer
@@ -26,7 +26,7 @@ decrypt self algorithm key data' = liftDOM (((js_decrypt (self) (Types.toAlgorit
 decrypt_ :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource data') => SubtleCrypto -> algorithm -> CryptoKey -> data' -> m ()
 decrypt_ self algorithm key data' = liftDOM (void (((js_decrypt (self) (Types.toAlgorithmIdentifier algorithm) (key) (Types.toBufferSource data')) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"deriveBits\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"deriveBits\"]($2, $3, $4), $c); })"
         js_deriveBits :: SubtleCrypto -> AlgorithmIdentifier -> CryptoKey -> JSVal -> IO (JSVal, ArrayBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/deriveBits MDN SubtleCrypto.deriveBits documentation>
 deriveBits :: (MonadDOM m, IsAlgorithmIdentifier algorithm) => SubtleCrypto -> algorithm -> CryptoKey -> Maybe Word -> m ArrayBuffer
@@ -36,7 +36,7 @@ deriveBits self algorithm baseKey length = liftDOM ((((toJSVal length) >>= \a4' 
 deriveBits_ :: (MonadDOM m, IsAlgorithmIdentifier algorithm) => SubtleCrypto -> algorithm -> CryptoKey -> Maybe Word -> m ()
 deriveBits_ self algorithm baseKey length = liftDOM (void ((((toJSVal length) >>= \a4' -> js_deriveBits (self) (Types.toAlgorithmIdentifier algorithm) (baseKey) a4') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $5, $6, $c) => { return $1[\"deriveKey\"]($2, $3, $4, $5, $6).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $5, $6, $c) => { h$dom$awaitPromise($1[\"deriveKey\"]($2, $3, $4, $5, $6), $c); })"
         js_deriveKey :: SubtleCrypto -> AlgorithmIdentifier -> CryptoKey -> AlgorithmIdentifier -> Bool -> JSVal -> IO (JSVal, CryptoKey)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/deriveKey MDN SubtleCrypto.deriveKey documentation>
 deriveKey :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsAlgorithmIdentifier derivedKeyType) => SubtleCrypto -> algorithm -> CryptoKey -> derivedKeyType -> Bool -> [KeyUsage] -> m CryptoKey
@@ -46,7 +46,7 @@ deriveKey self algorithm baseKey derivedKeyType extractable keyUsages = liftDOM 
 deriveKey_ :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsAlgorithmIdentifier derivedKeyType) => SubtleCrypto -> algorithm -> CryptoKey -> derivedKeyType -> Bool -> [KeyUsage] -> m ()
 deriveKey_ self algorithm baseKey derivedKeyType extractable keyUsages = liftDOM (void ((((toJSVal keyUsages) >>= \a6' -> js_deriveKey (self) (Types.toAlgorithmIdentifier algorithm) (baseKey) (Types.toAlgorithmIdentifier derivedKeyType) (extractable) a6') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"digest\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"digest\"]($2, $3), $c); })"
         js_digest :: SubtleCrypto -> AlgorithmIdentifier -> BufferSource -> IO (JSVal, ArrayBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/digest MDN SubtleCrypto.digest documentation>
 digest :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource data') => SubtleCrypto -> algorithm -> data' -> m ArrayBuffer
@@ -56,7 +56,7 @@ digest self algorithm data' = liftDOM (((js_digest (self) (Types.toAlgorithmIden
 digest_ :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource data') => SubtleCrypto -> algorithm -> data' -> m ()
 digest_ self algorithm data' = liftDOM (void (((js_digest (self) (Types.toAlgorithmIdentifier algorithm) (Types.toBufferSource data')) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"encrypt\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"encrypt\"]($2, $3, $4), $c); })"
         js_encrypt :: SubtleCrypto -> AlgorithmIdentifier -> CryptoKey -> BufferSource -> IO (JSVal, ArrayBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt MDN SubtleCrypto.encrypt documentation>
 encrypt :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource data') => SubtleCrypto -> algorithm -> CryptoKey -> data' -> m ArrayBuffer
@@ -66,7 +66,7 @@ encrypt self algorithm key data' = liftDOM (((js_encrypt (self) (Types.toAlgorit
 encrypt_ :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource data') => SubtleCrypto -> algorithm -> CryptoKey -> data' -> m ()
 encrypt_ self algorithm key data' = liftDOM (void (((js_encrypt (self) (Types.toAlgorithmIdentifier algorithm) (key) (Types.toBufferSource data')) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"exportKey\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"exportKey\"]($2, $3), $c); })"
         js_exportKey :: SubtleCrypto -> JSVal -> CryptoKey -> IO (JSVal, ArrayBufferOrJsonWebKey)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/exportKey MDN SubtleCrypto.exportKey documentation>
 exportKey :: (MonadDOM m) => SubtleCrypto -> KeyFormat -> CryptoKey -> m ArrayBufferOrJsonWebKey
@@ -76,7 +76,7 @@ exportKey self format key = liftDOM ((((toJSVal format) >>= \a2' -> js_exportKey
 exportKey_ :: (MonadDOM m) => SubtleCrypto -> KeyFormat -> CryptoKey -> m ()
 exportKey_ self format key = liftDOM (void ((((toJSVal format) >>= \a2' -> js_exportKey (self) a2' (key)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"generateKey\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"generateKey\"]($2, $3, $4), $c); })"
         js_generateKey :: SubtleCrypto -> AlgorithmIdentifier -> Bool -> JSVal -> IO (JSVal, CryptoKeyOrCryptoKeyPair)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/generateKey MDN SubtleCrypto.generateKey documentation>
 generateKey :: (MonadDOM m, IsAlgorithmIdentifier algorithm) => SubtleCrypto -> algorithm -> Bool -> [KeyUsage] -> m CryptoKeyOrCryptoKeyPair
@@ -86,7 +86,7 @@ generateKey self algorithm extractable keyUsages = liftDOM ((((toJSVal keyUsages
 generateKey_ :: (MonadDOM m, IsAlgorithmIdentifier algorithm) => SubtleCrypto -> algorithm -> Bool -> [KeyUsage] -> m ()
 generateKey_ self algorithm extractable keyUsages = liftDOM (void ((((toJSVal keyUsages) >>= \a4' -> js_generateKey (self) (Types.toAlgorithmIdentifier algorithm) (extractable) a4') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $5, $6, $c) => { return $1[\"importKey\"]($2, $3, $4, $5, $6).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $5, $6, $c) => { h$dom$awaitPromise($1[\"importKey\"]($2, $3, $4, $5, $6), $c); })"
         js_importKey :: SubtleCrypto -> JSVal -> BufferSourceOrJsonWebKey -> AlgorithmIdentifier -> Bool -> JSVal -> IO (JSVal, CryptoKey)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey MDN SubtleCrypto.importKey documentation>
 importKey :: (MonadDOM m, IsBufferSourceOrJsonWebKey keyData, IsAlgorithmIdentifier algorithm) => SubtleCrypto -> KeyFormat -> keyData -> algorithm -> Bool -> [KeyUsage] -> m CryptoKey
@@ -96,7 +96,7 @@ importKey self format keyData algorithm extractable keyUsages = liftDOM ((((toJS
 importKey_ :: (MonadDOM m, IsBufferSourceOrJsonWebKey keyData, IsAlgorithmIdentifier algorithm) => SubtleCrypto -> KeyFormat -> keyData -> algorithm -> Bool -> [KeyUsage] -> m ()
 importKey_ self format keyData algorithm extractable keyUsages = liftDOM (void ((((toJSVal format) >>= \a2' -> (toJSVal keyUsages) >>= \a6' -> js_importKey (self) a2' (Types.toBufferSourceOrJsonWebKey keyData) (Types.toAlgorithmIdentifier algorithm) (extractable) a6') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { return $1[\"sign\"]($2, $3, $4).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $c) => { h$dom$awaitPromise($1[\"sign\"]($2, $3, $4), $c); })"
         js_sign :: SubtleCrypto -> AlgorithmIdentifier -> CryptoKey -> BufferSource -> IO (JSVal, ArrayBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign MDN SubtleCrypto.sign documentation>
 sign :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource data') => SubtleCrypto -> algorithm -> CryptoKey -> data' -> m ArrayBuffer
@@ -106,7 +106,7 @@ sign self algorithm key data' = liftDOM (((js_sign (self) (Types.toAlgorithmIden
 sign_ :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource data') => SubtleCrypto -> algorithm -> CryptoKey -> data' -> m ()
 sign_ self algorithm key data' = liftDOM (void (((js_sign (self) (Types.toAlgorithmIdentifier algorithm) (key) (Types.toBufferSource data')) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $5, $6, $7, $8, $c) => { return $1[\"unwrapKey\"]($2, $3, $4, $5, $6, $7, $8).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $5, $6, $7, $8, $c) => { h$dom$awaitPromise($1[\"unwrapKey\"]($2, $3, $4, $5, $6, $7, $8), $c); })"
         js_unwrapKey :: SubtleCrypto -> JSVal -> BufferSource -> CryptoKey -> AlgorithmIdentifier -> AlgorithmIdentifier -> Bool -> JSVal -> IO (JSVal, CryptoKey)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey MDN SubtleCrypto.unwrapKey documentation>
 unwrapKey :: (MonadDOM m, IsBufferSource wrappedKey, IsAlgorithmIdentifier unwrapAlgorithm, IsAlgorithmIdentifier unwrappedKeyAlgorithm) => SubtleCrypto -> KeyFormat -> wrappedKey -> CryptoKey -> unwrapAlgorithm -> unwrappedKeyAlgorithm -> Bool -> [KeyUsage] -> m CryptoKey
@@ -116,7 +116,7 @@ unwrapKey self format wrappedKey unwrappingKey unwrapAlgorithm unwrappedKeyAlgor
 unwrapKey_ :: (MonadDOM m, IsBufferSource wrappedKey, IsAlgorithmIdentifier unwrapAlgorithm, IsAlgorithmIdentifier unwrappedKeyAlgorithm) => SubtleCrypto -> KeyFormat -> wrappedKey -> CryptoKey -> unwrapAlgorithm -> unwrappedKeyAlgorithm -> Bool -> [KeyUsage] -> m ()
 unwrapKey_ self format wrappedKey unwrappingKey unwrapAlgorithm unwrappedKeyAlgorithm extractable keyUsages = liftDOM (void ((((toJSVal format) >>= \a2' -> (toJSVal keyUsages) >>= \a8' -> js_unwrapKey (self) a2' (Types.toBufferSource wrappedKey) (unwrappingKey) (Types.toAlgorithmIdentifier unwrapAlgorithm) (Types.toAlgorithmIdentifier unwrappedKeyAlgorithm) (extractable) a8') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $5, $c) => { return $1[\"verify\"]($2, $3, $4, $5).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $5, $c) => { h$dom$awaitPromise($1[\"verify\"]($2, $3, $4, $5), $c); })"
         js_verify :: SubtleCrypto -> AlgorithmIdentifier -> CryptoKey -> BufferSource -> BufferSource -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify MDN SubtleCrypto.verify documentation>
 verify :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource signature, IsBufferSource data') => SubtleCrypto -> algorithm -> CryptoKey -> signature -> data' -> m Bool
@@ -126,7 +126,7 @@ verify self algorithm key signature data' = liftDOM (((js_verify (self) (Types.t
 verify_ :: (MonadDOM m, IsAlgorithmIdentifier algorithm, IsBufferSource signature, IsBufferSource data') => SubtleCrypto -> algorithm -> CryptoKey -> signature -> data' -> m ()
 verify_ self algorithm key signature data' = liftDOM (void (((js_verify (self) (Types.toAlgorithmIdentifier algorithm) (key) (Types.toBufferSource signature) (Types.toBufferSource data')) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $4, $5, $c) => { return $1[\"wrapKey\"]($2, $3, $4, $5).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $4, $5, $c) => { h$dom$awaitPromise($1[\"wrapKey\"]($2, $3, $4, $5), $c); })"
         js_wrapKey :: SubtleCrypto -> JSVal -> CryptoKey -> CryptoKey -> AlgorithmIdentifier -> IO (JSVal, ArrayBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/SubtleCrypto/wrapKey MDN SubtleCrypto.wrapKey documentation>
 wrapKey :: (MonadDOM m, IsAlgorithmIdentifier wrapAlgorithm) => SubtleCrypto -> KeyFormat -> CryptoKey -> CryptoKey -> wrapAlgorithm -> m ArrayBuffer

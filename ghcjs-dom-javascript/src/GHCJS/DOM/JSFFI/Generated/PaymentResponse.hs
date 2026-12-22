@@ -16,13 +16,13 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"complete\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"complete\"]($2, $3), $c); })"
         js_complete :: PaymentResponse -> JSVal -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/PaymentResponse/complete MDN PaymentResponse.complete documentation>
 complete :: (MonadDOM m) => PaymentResponse -> Maybe PaymentComplete -> Maybe PaymentCompleteDetails -> m ()
 complete self result' details = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal result') >>= \a2' -> (P.maybe (P.return jsUndefined) toJSVal details) >>= \a3' -> js_complete (self) a2' a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"retry\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"retry\"]($2), $c); })"
         js_retry :: PaymentResponse -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/PaymentResponse/retry MDN PaymentResponse.retry documentation>
 retry :: (MonadDOM m) => PaymentResponse -> Maybe PaymentValidationErrors -> m ()

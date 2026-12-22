@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"enumerateDevices\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"enumerateDevices\"](), $c); })"
         js_enumerateDevices :: MediaDevices -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaDevices/enumerateDevices MDN MediaDevices.enumerateDevices documentation>
 enumerateDevices :: (MonadDOM m) => MediaDevices -> m [MediaDeviceInfo]
@@ -26,7 +26,7 @@ enumerateDevices self = liftDOM ((((js_enumerateDevices (self)) >>= checkPromise
 enumerateDevices_ :: (MonadDOM m) => MediaDevices -> m ()
 enumerateDevices_ self = liftDOM (void (((js_enumerateDevices (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getDisplayMedia\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getDisplayMedia\"]($2), $c); })"
         js_getDisplayMedia :: MediaDevices -> JSVal -> IO (JSVal, MediaStream)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaDevices/getDisplayMedia MDN MediaDevices.getDisplayMedia documentation>
 getDisplayMedia :: (MonadDOM m) => MediaDevices -> Maybe DisplayMediaStreamOptions -> m MediaStream
@@ -46,7 +46,7 @@ getSupportedConstraints self = liftDOM ((js_getSupportedConstraints (self)))
 getSupportedConstraints_ :: (MonadDOM m) => MediaDevices -> m ()
 getSupportedConstraints_ self = liftDOM (void ((js_getSupportedConstraints (self))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getUserMedia\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getUserMedia\"]($2), $c); })"
         js_getUserMedia :: MediaDevices -> JSVal -> IO (JSVal, MediaStream)
 -- | <https://developer.mozilla.org/docs/Web/API/MediaDevices/getUserMedia MDN MediaDevices.getUserMedia documentation>
 getUserMedia :: (MonadDOM m) => MediaDevices -> Maybe MediaStreamConstraints -> m MediaStream

@@ -16,13 +16,13 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"clearAppBadge\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"clearAppBadge\"](), $c); })"
         js_clearAppBadge :: NavigatorBadge -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Navigator/clearAppBadge MDN NavigatorBadge.clearAppBadge documentation>
 clearAppBadge :: (MonadDOM m, IsNavigatorBadge self) => self -> m ()
 clearAppBadge self = liftDOM (void (((js_clearAppBadge ((Types.toNavigatorBadge self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setAppBadge\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setAppBadge\"]($2), $c); })"
         js_setAppBadge :: NavigatorBadge -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Navigator/setAppBadge MDN NavigatorBadge.setAppBadge documentation>
 setAppBadge :: (MonadDOM m, IsNavigatorBadge self) => self -> Maybe Word53 -> m ()

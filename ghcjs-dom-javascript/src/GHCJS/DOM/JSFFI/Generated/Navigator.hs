@@ -36,7 +36,7 @@ getGamepads self = liftDOM (((js_getGamepads (self)) >>= fromJSValUnchecked))
 getGamepads_ :: (MonadDOM m) => Navigator -> m ()
 getGamepads_ self = liftDOM (void ((js_getGamepads (self))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"requestMIDIAccess\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"requestMIDIAccess\"]($2), $c); })"
         js_requestMIDIAccess :: Navigator -> JSVal -> IO (JSVal, MIDIAccess)
 -- | <https://developer.mozilla.org/docs/Web/API/Navigator/requestMIDIAccess MDN Navigator.requestMIDIAccess documentation>
 requestMIDIAccess :: (MonadDOM m) => Navigator -> Maybe MIDIOptions -> m MIDIAccess
@@ -46,7 +46,7 @@ requestMIDIAccess self options = liftDOM ((((P.maybe (P.return jsUndefined) toJS
 requestMIDIAccess_ :: (MonadDOM m) => Navigator -> Maybe MIDIOptions -> m ()
 requestMIDIAccess_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_requestMIDIAccess (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"requestMediaKeySystemAccess\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"requestMediaKeySystemAccess\"]($2, $3), $c); })"
         js_requestMediaKeySystemAccess :: Navigator -> JSString -> JSVal -> IO (JSVal, MediaKeySystemAccess)
 -- | <https://developer.mozilla.org/docs/Web/API/Navigator/requestMediaKeySystemAccess MDN Navigator.requestMediaKeySystemAccess documentation>
 requestMediaKeySystemAccess :: (MonadDOM m, ToJSString keySystem) => Navigator -> keySystem -> [MediaKeySystemConfiguration] -> m MediaKeySystemAccess
@@ -66,7 +66,7 @@ sendBeacon self url data' = liftDOM (((toJSVal data') >>= \a3' -> js_sendBeacon 
 sendBeacon_ :: (MonadDOM m, ToJSString url, IsBodyInit data') => Navigator -> url -> Maybe data' -> m ()
 sendBeacon_ self url data' = liftDOM (void (((toJSVal data') >>= \a3' -> js_sendBeacon (self) (toJSString url) a3')))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"share\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"share\"]($2), $c); })"
         js_share :: Navigator -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Navigator/share MDN Navigator.share documentation>
 share :: (MonadDOM m) => Navigator -> Maybe ShareData -> m ()

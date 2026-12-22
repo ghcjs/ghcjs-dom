@@ -28,7 +28,7 @@ foreign import javascript safe "(($1) => { return new globalThis[\"AudioContext\
 newAudioContext' :: (MonadDOM m) => Maybe AudioContextOptions -> m AudioContext
 newAudioContext' contextOptions = liftDOM (((P.maybe (P.return jsUndefined) toJSVal contextOptions) >>= \a1' -> js_newAudioContext' a1'))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"close\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"close\"](), $c); })"
         js_close :: AudioContext -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/AudioContext/close MDN AudioContext.close documentation>
 close :: (MonadDOM m) => AudioContext -> m ()
@@ -74,13 +74,13 @@ getOutputTimestamp self = liftDOM ((js_getOutputTimestamp (self)))
 getOutputTimestamp_ :: (MonadDOM m) => AudioContext -> m ()
 getOutputTimestamp_ self = liftDOM (void ((js_getOutputTimestamp (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"resume\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"resume\"](), $c); })"
         js_resume :: AudioContext -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/AudioContext/resume MDN AudioContext.resume documentation>
 resume :: (MonadDOM m) => AudioContext -> m ()
 resume self = liftDOM (void (((js_resume (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"suspend\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"suspend\"](), $c); })"
         js_suspend :: AudioContext -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/AudioContext/suspend MDN AudioContext.suspend documentation>
 suspend :: (MonadDOM m) => AudioContext -> m ()

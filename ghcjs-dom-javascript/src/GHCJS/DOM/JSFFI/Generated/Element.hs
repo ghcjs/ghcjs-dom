@@ -314,25 +314,25 @@ removeAttributeNode self attr = liftDOM ((js_removeAttributeNode ((Types.toEleme
 removeAttributeNode_ :: (MonadDOM m, IsElement self) => self -> Attr -> m ()
 removeAttributeNode_ self attr = liftDOM (void ((js_removeAttributeNode ((Types.toElement self)) (attr))))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"requestFullscreen\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"requestFullscreen\"]($2), $c); })"
         js_requestFullscreen :: Element -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Element/requestFullscreen MDN Element.requestFullscreen documentation>
 requestFullscreen :: (MonadDOM m, IsElement self) => self -> Maybe FullscreenOptions -> m ()
 requestFullscreen self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_requestFullscreen ((Types.toElement self)) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"requestPointerLock\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"requestPointerLock\"](), $c); })"
         js_requestPointerLock :: Element -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Element/requestPointerLock MDN Element.requestPointerLock documentation>
 requestPointerLock :: (MonadDOM m, IsElement self) => self -> m ()
 requestPointerLock self = liftDOM (void (((js_requestPointerLock ((Types.toElement self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"requestPointerLock\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"requestPointerLock\"]($2), $c); })"
         js_requestPointerLock' :: Element -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Element/requestPointerLock MDN Element.requestPointerLock documentation>
 requestPointerLock' :: (MonadDOM m, IsElement self) => self -> Maybe PointerLockOptions -> m ()
 requestPointerLock' self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_requestPointerLock' ((Types.toElement self)) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"scroll\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"scroll\"]($2), $c); })"
         js_scrollOpt :: Element -> JSVal -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Element/scroll MDN Element.scroll documentation>
 scrollOpt :: (MonadDOM m, IsElement self) => self -> Maybe ScrollToOptions -> m ScrollResult
@@ -342,7 +342,7 @@ scrollOpt self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal opti
 scrollOpt_ :: (MonadDOM m, IsElement self) => self -> Maybe ScrollToOptions -> m ()
 scrollOpt_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_scrollOpt ((Types.toElement self)) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"scroll\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"scroll\"]($2, $3), $c); })"
         js_scroll :: Element -> Double -> Double -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Element/scroll MDN Element.scroll documentation>
 scroll :: (MonadDOM m, IsElement self) => self -> Double -> Double -> m ScrollResult
@@ -352,7 +352,7 @@ scroll self x y = liftDOM (((js_scroll ((Types.toElement self)) (x) (y)) >>= che
 scroll_ :: (MonadDOM m, IsElement self) => self -> Double -> Double -> m ()
 scroll_ self x y = liftDOM (void (((js_scroll ((Types.toElement self)) (x) (y)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"scrollBy\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"scrollBy\"]($2), $c); })"
         js_scrollByOpt :: Element -> JSVal -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Element/scrollBy MDN Element.scrollBy documentation>
 scrollByOpt :: (MonadDOM m, IsElement self) => self -> Maybe ScrollToOptions -> m ScrollResult
@@ -362,7 +362,7 @@ scrollByOpt self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal op
 scrollByOpt_ :: (MonadDOM m, IsElement self) => self -> Maybe ScrollToOptions -> m ()
 scrollByOpt_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_scrollByOpt ((Types.toElement self)) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"scrollBy\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"scrollBy\"]($2, $3), $c); })"
         js_scrollBy :: Element -> Double -> Double -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Element/scrollBy MDN Element.scrollBy documentation>
 scrollBy :: (MonadDOM m, IsElement self) => self -> Double -> Double -> m ScrollResult
@@ -372,7 +372,7 @@ scrollBy self x y = liftDOM (((js_scrollBy ((Types.toElement self)) (x) (y)) >>=
 scrollBy_ :: (MonadDOM m, IsElement self) => self -> Double -> Double -> m ()
 scrollBy_ self x y = liftDOM (void (((js_scrollBy ((Types.toElement self)) (x) (y)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"scrollIntoView\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"scrollIntoView\"]($2), $c); })"
         js_scrollIntoView :: Element -> JSVal -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Element/scrollIntoView MDN Element.scrollIntoView documentation>
 scrollIntoView :: (MonadDOM m, IsElement self, IsBoolOrScrollIntoViewOptions arg) => self -> Maybe arg -> m ScrollResult
@@ -382,7 +382,7 @@ scrollIntoView self arg = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal arg
 scrollIntoView_ :: (MonadDOM m, IsElement self, IsBoolOrScrollIntoViewOptions arg) => self -> Maybe arg -> m ()
 scrollIntoView_ self arg = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal arg) >>= \a2' -> js_scrollIntoView ((Types.toElement self)) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"scrollTo\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"scrollTo\"]($2), $c); })"
         js_scrollToOpt :: Element -> JSVal -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Element/scrollTo MDN Element.scrollTo documentation>
 scrollToOpt :: (MonadDOM m, IsElement self) => self -> Maybe ScrollToOptions -> m ScrollResult
@@ -392,7 +392,7 @@ scrollToOpt self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal op
 scrollToOpt_ :: (MonadDOM m, IsElement self) => self -> Maybe ScrollToOptions -> m ()
 scrollToOpt_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_scrollToOpt ((Types.toElement self)) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"scrollTo\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"scrollTo\"]($2, $3), $c); })"
         js_scrollTo :: Element -> Double -> Double -> IO (JSVal, ScrollResult)
 -- | <https://developer.mozilla.org/docs/Web/API/Element/scrollTo MDN Element.scrollTo documentation>
 scrollTo :: (MonadDOM m, IsElement self) => self -> Double -> Double -> m ScrollResult

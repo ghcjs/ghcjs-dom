@@ -16,19 +16,19 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"delete\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"delete\"]($2), $c); })"
         js_delete :: CookieStore -> JSString -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/CookieStore/delete MDN CookieStore.delete documentation>
 delete :: (MonadDOM m, ToJSString name) => CookieStore -> name -> m ()
 delete self name = liftDOM (void (((js_delete (self) (toJSString name)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"delete\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"delete\"]($2), $c); })"
         js_deleteOptions :: CookieStore -> CookieStoreDeleteOptions -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/CookieStore/delete MDN CookieStore.delete documentation>
 deleteOptions :: (MonadDOM m) => CookieStore -> CookieStoreDeleteOptions -> m ()
 deleteOptions self options = liftDOM (void (((js_deleteOptions (self) (options)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"get\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"get\"]($2), $c); })"
         js_get :: CookieStore -> JSString -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/CookieStore/get MDN CookieStore.get documentation>
 get :: (MonadDOM m, ToJSString name) => CookieStore -> name -> m (Maybe CookieListItem)
@@ -46,7 +46,7 @@ getUnsafe self name = liftDOM (((((js_get (self) (toJSString name)) >>= checkPro
 getUnchecked :: (MonadDOM m, ToJSString name) => CookieStore -> name -> m CookieListItem
 getUnchecked self name = liftDOM ((pFromJSVal <$> ((js_get (self) (toJSString name)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"get\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"get\"]($2), $c); })"
         js_getOptions :: CookieStore -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/CookieStore/get MDN CookieStore.get documentation>
 getOptions :: (MonadDOM m) => CookieStore -> Maybe CookieStoreGetOptions -> m (Maybe CookieListItem)
@@ -64,7 +64,7 @@ getOptionsUnsafe self options = liftDOM ((((((P.maybe (P.return jsUndefined) toJ
 getOptionsUnchecked :: (MonadDOM m) => CookieStore -> Maybe CookieStoreGetOptions -> m CookieListItem
 getOptionsUnchecked self options = liftDOM ((pFromJSVal <$> (((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_getOptions (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getAll\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getAll\"]($2), $c); })"
         js_getAll :: CookieStore -> JSString -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/CookieStore/getAll MDN CookieStore.getAll documentation>
 getAll :: (MonadDOM m, ToJSString name) => CookieStore -> name -> m [CookieListItem]
@@ -74,7 +74,7 @@ getAll self name = liftDOM ((((js_getAll (self) (toJSString name)) >>= checkProm
 getAll_ :: (MonadDOM m, ToJSString name) => CookieStore -> name -> m ()
 getAll_ self name = liftDOM (void (((js_getAll (self) (toJSString name)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"getAll\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"getAll\"]($2), $c); })"
         js_getAllOptions :: CookieStore -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/CookieStore/getAll MDN CookieStore.getAll documentation>
 getAllOptions :: (MonadDOM m) => CookieStore -> Maybe CookieStoreGetOptions -> m [CookieListItem]
@@ -84,13 +84,13 @@ getAllOptions self options = liftDOM (((((P.maybe (P.return jsUndefined) toJSVal
 getAllOptions_ :: (MonadDOM m) => CookieStore -> Maybe CookieStoreGetOptions -> m ()
 getAllOptions_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_getAllOptions (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"set\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"set\"]($2, $3), $c); })"
         js_set :: CookieStore -> JSString -> JSString -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/CookieStore/set MDN CookieStore.set documentation>
 set :: (MonadDOM m, ToJSString name, ToJSString value) => CookieStore -> name -> value -> m ()
 set self name value = liftDOM (void (((js_set (self) (toJSString name) (toJSString value)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"set\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"set\"]($2), $c); })"
         js_setOptions :: CookieStore -> CookieInit -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/CookieStore/set MDN CookieStore.set documentation>
 setOptions :: (MonadDOM m) => CookieStore -> CookieInit -> m ()

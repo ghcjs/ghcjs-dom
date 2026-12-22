@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"postTask\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"postTask\"]($2, $3), $c); })"
         js_postTask :: Scheduler -> JSVal -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Scheduler/postTask MDN Scheduler.postTask documentation>
 postTask :: (MonadDOM m) => Scheduler -> SchedulerPostTaskCallback -> Maybe SchedulerPostTaskOptions -> m JSVal
@@ -26,7 +26,7 @@ postTask self callback' options = liftDOM ((((toJSVal callback') >>= \a2' -> (P.
 postTask_ :: (MonadDOM m) => Scheduler -> SchedulerPostTaskCallback -> Maybe SchedulerPostTaskOptions -> m ()
 postTask_ self callback' options = liftDOM (void ((((toJSVal callback') >>= \a2' -> (P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_postTask (self) a2' a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"yield\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"yield\"](), $c); })"
         js_yield :: Scheduler -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Scheduler/yield MDN Scheduler.yield documentation>
 yield :: (MonadDOM m) => Scheduler -> m ()

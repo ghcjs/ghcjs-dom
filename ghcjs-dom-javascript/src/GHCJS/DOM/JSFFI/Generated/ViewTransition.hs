@@ -22,19 +22,19 @@ foreign import javascript safe "(($1) => { return $1[\"skipTransition\"](); })"
 skipTransition :: (MonadDOM m) => ViewTransition -> m ()
 skipTransition self = liftDOM (void ((js_skipTransition (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"updateCallbackDone\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"updateCallbackDone\"], $c); })"
         js_getUpdateCallbackDone :: ViewTransition -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ViewTransition/updateCallbackDone MDN ViewTransition.updateCallbackDone documentation>
 getUpdateCallbackDone :: (MonadDOM m) => ViewTransition -> m ()
 getUpdateCallbackDone self = liftDOM (void (((js_getUpdateCallbackDone (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"ready\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"ready\"], $c); })"
         js_getReady :: ViewTransition -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ViewTransition/ready MDN ViewTransition.ready documentation>
 getReady :: (MonadDOM m) => ViewTransition -> m ()
 getReady self = liftDOM (void (((js_getReady (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"finished\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"finished\"], $c); })"
         js_getFinished :: ViewTransition -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ViewTransition/finished MDN ViewTransition.finished documentation>
 getFinished :: (MonadDOM m) => ViewTransition -> m ()

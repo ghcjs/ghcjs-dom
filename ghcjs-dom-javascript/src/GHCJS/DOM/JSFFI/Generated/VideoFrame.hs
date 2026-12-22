@@ -54,7 +54,7 @@ foreign import javascript safe "(($1) => { return $1[\"close\"](); })"
 close :: (MonadDOM m) => VideoFrame -> m ()
 close self = liftDOM (void ((js_close (self))))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"copyTo\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"copyTo\"]($2, $3), $c); })"
         js_copyTo :: VideoFrame -> AllowSharedBufferSource -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/VideoFrame/copyTo MDN VideoFrame.copyTo documentation>
 copyTo :: (MonadDOM m, IsAllowSharedBufferSource destination) => VideoFrame -> destination -> Maybe VideoFrameCopyToOptions -> m [PlaneLayout]

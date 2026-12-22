@@ -256,13 +256,13 @@ execCommand self commandId showUI value = liftDOM (((P.maybe (P.return jsUndefin
 execCommand_ :: (MonadDOM m, IsDocument self, ToJSString commandId, ToJSString value) => self -> commandId -> Maybe Bool -> Maybe value -> m ()
 execCommand_ self commandId showUI value = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal showUI) >>= \a3' -> js_execCommand ((Types.toDocument self)) (toJSString commandId) a3' (toOptionalJSString value))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"exitFullscreen\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"exitFullscreen\"](), $c); })"
         js_exitFullscreen :: Document -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Document/exitFullscreen MDN Document.exitFullscreen documentation>
 exitFullscreen :: (MonadDOM m, IsDocument self) => self -> m ()
 exitFullscreen self = liftDOM (void (((js_exitFullscreen ((Types.toDocument self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"exitPictureInPicture\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"exitPictureInPicture\"](), $c); })"
         js_exitPictureInPicture :: Document -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Document/exitPictureInPicture MDN Document.exitPictureInPicture documentation>
 exitPictureInPicture :: (MonadDOM m, IsDocument self) => self -> m ()
@@ -342,7 +342,7 @@ hasFocus self = liftDOM ((js_hasFocus ((Types.toDocument self))))
 hasFocus_ :: (MonadDOM m, IsDocument self) => self -> m ()
 hasFocus_ self = liftDOM (void ((js_hasFocus ((Types.toDocument self)))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"hasStorageAccess\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"hasStorageAccess\"](), $c); })"
         js_hasStorageAccess :: Document -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/Document/hasStorageAccess MDN Document.hasStorageAccess documentation>
 hasStorageAccess :: (MonadDOM m, IsDocument self) => self -> m Bool
@@ -442,7 +442,7 @@ foreign import javascript safe "(($1) => { return $1[\"releaseEvents\"](); })"
 releaseEvents :: (MonadDOM m, IsDocument self) => self -> m ()
 releaseEvents self = liftDOM (void ((js_releaseEvents ((Types.toDocument self)))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"requestStorageAccess\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"requestStorageAccess\"](), $c); })"
         js_requestStorageAccess :: Document -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/Document/requestStorageAccess MDN Document.requestStorageAccess documentation>
 requestStorageAccess :: (MonadDOM m, IsDocument self) => self -> m ()

@@ -16,13 +16,13 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"cancel\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"cancel\"]($2), $c); })"
         js_cancel :: ReadableStreamGenericReader -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBReader/cancel MDN ReadableStreamGenericReader.cancel documentation>
 cancel :: (MonadDOM m, IsReadableStreamGenericReader self) => self -> JSVal -> m ()
 cancel self reason = liftDOM (void (((js_cancel ((Types.toReadableStreamGenericReader self)) (reason)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"closed\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"closed\"], $c); })"
         js_getClosed :: ReadableStreamGenericReader -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBReader/closed MDN ReadableStreamGenericReader.closed documentation>
 getClosed :: (MonadDOM m, IsReadableStreamGenericReader self) => self -> m ()

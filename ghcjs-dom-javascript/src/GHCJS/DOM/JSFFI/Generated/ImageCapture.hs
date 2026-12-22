@@ -22,7 +22,7 @@ foreign import javascript safe "(($1) => { return new globalThis[\"ImageCapture\
 newImageCapture :: (MonadDOM m, IsMediaStreamTrack videoTrack) => videoTrack -> m ImageCapture
 newImageCapture videoTrack = liftDOM ((js_newImageCapture (Types.toMediaStreamTrack videoTrack)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getPhotoCapabilities\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getPhotoCapabilities\"](), $c); })"
         js_getPhotoCapabilities :: ImageCapture -> IO (JSVal, PhotoCapabilities)
 -- | <https://developer.mozilla.org/docs/Web/API/ImageCapture/getPhotoCapabilities MDN ImageCapture.getPhotoCapabilities documentation>
 getPhotoCapabilities :: (MonadDOM m) => ImageCapture -> m PhotoCapabilities
@@ -32,7 +32,7 @@ getPhotoCapabilities self = liftDOM (((js_getPhotoCapabilities (self)) >>= check
 getPhotoCapabilities_ :: (MonadDOM m) => ImageCapture -> m ()
 getPhotoCapabilities_ self = liftDOM (void (((js_getPhotoCapabilities (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getPhotoSettings\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getPhotoSettings\"](), $c); })"
         js_getPhotoSettings :: ImageCapture -> IO (JSVal, PhotoSettings)
 -- | <https://developer.mozilla.org/docs/Web/API/ImageCapture/getPhotoSettings MDN ImageCapture.getPhotoSettings documentation>
 getPhotoSettings :: (MonadDOM m) => ImageCapture -> m PhotoSettings
@@ -42,7 +42,7 @@ getPhotoSettings self = liftDOM (((js_getPhotoSettings (self)) >>= checkPromiseR
 getPhotoSettings_ :: (MonadDOM m) => ImageCapture -> m ()
 getPhotoSettings_ self = liftDOM (void (((js_getPhotoSettings (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"grabFrame\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"grabFrame\"](), $c); })"
         js_grabFrame :: ImageCapture -> IO (JSVal, ImageBitmap)
 -- | <https://developer.mozilla.org/docs/Web/API/ImageCapture/grabFrame MDN ImageCapture.grabFrame documentation>
 grabFrame :: (MonadDOM m) => ImageCapture -> m ImageBitmap
@@ -52,7 +52,7 @@ grabFrame self = liftDOM (((js_grabFrame (self)) >>= checkPromiseResult))
 grabFrame_ :: (MonadDOM m) => ImageCapture -> m ()
 grabFrame_ self = liftDOM (void (((js_grabFrame (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"takePhoto\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"takePhoto\"]($2), $c); })"
         js_takePhoto :: ImageCapture -> JSVal -> IO (JSVal, Blob)
 -- | <https://developer.mozilla.org/docs/Web/API/ImageCapture/takePhoto MDN ImageCapture.takePhoto documentation>
 takePhoto :: (MonadDOM m) => ImageCapture -> Maybe PhotoSettings -> m Blob

@@ -28,7 +28,7 @@ foreign import javascript safe "(($1) => { return $1[\"close\"](); })"
 close :: (MonadDOM m) => Notification -> m ()
 close self = liftDOM (void ((js_close (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"Notification\"][\"requestPermission\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"Notification\"][\"requestPermission\"]($1), $c); })"
         js_requestPermission :: JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Notification/requestPermission_static MDN Notification.requestPermission documentation>
 requestPermission :: (MonadDOM m) => Maybe NotificationPermissionCallback -> m NotificationPermission

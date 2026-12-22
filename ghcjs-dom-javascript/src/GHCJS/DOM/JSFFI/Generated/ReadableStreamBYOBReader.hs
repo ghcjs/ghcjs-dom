@@ -22,7 +22,7 @@ foreign import javascript safe "(($1) => { return new globalThis[\"ReadableStrea
 newReadableStreamBYOBReader :: (MonadDOM m, IsReadableStream stream) => stream -> m ReadableStreamBYOBReader
 newReadableStreamBYOBReader stream = liftDOM ((js_newReadableStreamBYOBReader (Types.toReadableStream stream)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"read\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"read\"]($2), $c); })"
         js_read :: ReadableStreamBYOBReader -> ArrayBufferView -> IO (JSVal, ReadableStreamReadResult)
 -- | <https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBReader/read MDN ReadableStreamBYOBReader.read documentation>
 read :: (MonadDOM m, IsArrayBufferView view) => ReadableStreamBYOBReader -> view -> m ReadableStreamReadResult
@@ -32,7 +32,7 @@ read self view = liftDOM (((js_read (self) (Types.toArrayBufferView view)) >>= c
 read_ :: (MonadDOM m, IsArrayBufferView view) => ReadableStreamBYOBReader -> view -> m ()
 read_ self view = liftDOM (void (((js_read (self) (Types.toArrayBufferView view)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"read\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"read\"]($2, $3), $c); })"
         js_read' :: ReadableStreamBYOBReader -> ArrayBufferView -> JSVal -> IO (JSVal, ReadableStreamReadResult)
 -- | <https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBReader/read MDN ReadableStreamBYOBReader.read documentation>
 read' :: (MonadDOM m, IsArrayBufferView view) => ReadableStreamBYOBReader -> view -> Maybe ReadableStreamBYOBReaderReadOptions -> m ReadableStreamReadResult

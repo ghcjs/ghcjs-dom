@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"delete\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"delete\"]($2), $c); })"
         js_delete :: CacheStorage -> JSString -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/CacheStorage/delete MDN CacheStorage.delete documentation>
 delete :: (MonadDOM m, ToJSString cacheName) => CacheStorage -> cacheName -> m Bool
@@ -26,7 +26,7 @@ delete self cacheName = liftDOM (((js_delete (self) (toJSString cacheName)) >>= 
 delete_ :: (MonadDOM m, ToJSString cacheName) => CacheStorage -> cacheName -> m ()
 delete_ self cacheName = liftDOM (void (((js_delete (self) (toJSString cacheName)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"has\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"has\"]($2), $c); })"
         js_has :: CacheStorage -> JSString -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/CacheStorage/has MDN CacheStorage.has documentation>
 has :: (MonadDOM m, ToJSString cacheName) => CacheStorage -> cacheName -> m Bool
@@ -36,7 +36,7 @@ has self cacheName = liftDOM (((js_has (self) (toJSString cacheName)) >>= checkP
 has_ :: (MonadDOM m, ToJSString cacheName) => CacheStorage -> cacheName -> m ()
 has_ self cacheName = liftDOM (void (((js_has (self) (toJSString cacheName)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"keys\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"keys\"](), $c); })"
         js_keys :: CacheStorage -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/CacheStorage/keys MDN CacheStorage.keys documentation>
 keys :: (MonadDOM m, FromJSString result) => CacheStorage -> m [result]
@@ -46,7 +46,7 @@ keys self = liftDOM ((((js_keys (self)) >>= checkPromiseResult) >>= fromJSValUnc
 keys_ :: (MonadDOM m) => CacheStorage -> m ()
 keys_ self = liftDOM (void (((js_keys (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"match\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"match\"]($2, $3), $c); })"
         js_match :: CacheStorage -> RequestInfo -> JSVal -> IO (JSVal, ResponseOrUndefined)
 -- | <https://developer.mozilla.org/docs/Web/API/CacheStorage/match MDN CacheStorage.match documentation>
 match :: (MonadDOM m, IsRequestInfo request) => CacheStorage -> request -> Maybe MultiCacheQueryOptions -> m ResponseOrUndefined
@@ -56,7 +56,7 @@ match self request options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal 
 match_ :: (MonadDOM m, IsRequestInfo request) => CacheStorage -> request -> Maybe MultiCacheQueryOptions -> m ()
 match_ self request options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_match (self) (Types.toRequestInfo request) a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"open\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"open\"]($2), $c); })"
         js_open :: CacheStorage -> JSString -> IO (JSVal, Cache)
 -- | <https://developer.mozilla.org/docs/Web/API/CacheStorage/open MDN CacheStorage.open documentation>
 open :: (MonadDOM m, ToJSString cacheName) => CacheStorage -> cacheName -> m Cache

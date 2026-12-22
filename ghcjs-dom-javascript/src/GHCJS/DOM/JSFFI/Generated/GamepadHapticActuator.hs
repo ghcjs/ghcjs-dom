@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"playEffect\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"playEffect\"]($2, $3), $c); })"
         js_playEffect :: GamepadHapticActuator -> JSVal -> JSVal -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/GamepadHapticActuator/playEffect MDN GamepadHapticActuator.playEffect documentation>
 playEffect :: (MonadDOM m) => GamepadHapticActuator -> GamepadHapticEffectType -> Maybe GamepadEffectParameters -> m GamepadHapticsResult
@@ -26,7 +26,7 @@ playEffect self type' params = liftDOM (((((toJSVal type') >>= \a2' -> (P.maybe 
 playEffect_ :: (MonadDOM m) => GamepadHapticActuator -> GamepadHapticEffectType -> Maybe GamepadEffectParameters -> m ()
 playEffect_ self type' params = liftDOM (void ((((toJSVal type') >>= \a2' -> (P.maybe (P.return jsUndefined) toJSVal params) >>= \a3' -> js_playEffect (self) a2' a3') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"reset\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"reset\"](), $c); })"
         js_reset :: GamepadHapticActuator -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/GamepadHapticActuator/reset MDN GamepadHapticActuator.reset documentation>
 reset :: (MonadDOM m) => GamepadHapticActuator -> m GamepadHapticsResult

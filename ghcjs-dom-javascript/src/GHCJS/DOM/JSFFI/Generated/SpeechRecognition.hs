@@ -46,7 +46,7 @@ foreign import javascript safe "(($1) => { return $1[\"stop\"](); })"
 stop :: (MonadDOM m) => SpeechRecognition -> m ()
 stop self = liftDOM (void ((js_stop (self))))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"SpeechRecognition\"][\"available\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"SpeechRecognition\"][\"available\"]($1), $c); })"
         js_available :: SpeechRecognitionOptions -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/SpeechRecognition/available_static MDN SpeechRecognition.available documentation>
 available :: (MonadDOM m) => SpeechRecognitionOptions -> m SpeechRecognitionAvailabilityStatus
@@ -56,7 +56,7 @@ available options = liftDOM ((((js_available (options)) >>= checkPromiseResult) 
 available_ :: (MonadDOM m) => SpeechRecognitionOptions -> m ()
 available_ options = liftDOM (void (((js_available (options)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return globalThis[\"SpeechRecognition\"][\"install\"]($1).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise(globalThis[\"SpeechRecognition\"][\"install\"]($1), $c); })"
         js_install :: SpeechRecognitionOptions -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/SpeechRecognition/install_static MDN SpeechRecognition.install documentation>
 install :: (MonadDOM m) => SpeechRecognitionOptions -> m Bool

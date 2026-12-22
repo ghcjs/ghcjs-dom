@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"arrayBuffer\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"arrayBuffer\"](), $c); })"
         js_arrayBuffer :: Body -> IO (JSVal, ArrayBuffer)
 -- | <https://developer.mozilla.org/docs/Web/API/Request/arrayBuffer MDN Body.arrayBuffer documentation>
 arrayBuffer :: (MonadDOM m, IsBody self) => self -> m ArrayBuffer
@@ -26,7 +26,7 @@ arrayBuffer self = liftDOM (((js_arrayBuffer ((Types.toBody self))) >>= checkPro
 arrayBuffer_ :: (MonadDOM m, IsBody self) => self -> m ()
 arrayBuffer_ self = liftDOM (void (((js_arrayBuffer ((Types.toBody self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"blob\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"blob\"](), $c); })"
         js_blob :: Body -> IO (JSVal, Blob)
 -- | <https://developer.mozilla.org/docs/Web/API/Request/blob MDN Body.blob documentation>
 blob :: (MonadDOM m, IsBody self) => self -> m Blob
@@ -36,7 +36,7 @@ blob self = liftDOM (((js_blob ((Types.toBody self))) >>= checkPromiseResult))
 blob_ :: (MonadDOM m, IsBody self) => self -> m ()
 blob_ self = liftDOM (void (((js_blob ((Types.toBody self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"bytes\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"bytes\"](), $c); })"
         js_bytes :: Body -> IO (JSVal, Uint8Array)
 -- | <https://developer.mozilla.org/docs/Web/API/Request/bytes MDN Body.bytes documentation>
 bytes :: (MonadDOM m, IsBody self) => self -> m Uint8Array
@@ -46,7 +46,7 @@ bytes self = liftDOM (((js_bytes ((Types.toBody self))) >>= checkPromiseResult))
 bytes_ :: (MonadDOM m, IsBody self) => self -> m ()
 bytes_ self = liftDOM (void (((js_bytes ((Types.toBody self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"formData\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"formData\"](), $c); })"
         js_formData :: Body -> IO (JSVal, FormData)
 -- | <https://developer.mozilla.org/docs/Web/API/Request/formData MDN Body.formData documentation>
 formData :: (MonadDOM m, IsBody self) => self -> m FormData
@@ -56,7 +56,7 @@ formData self = liftDOM (((js_formData ((Types.toBody self))) >>= checkPromiseRe
 formData_ :: (MonadDOM m, IsBody self) => self -> m ()
 formData_ self = liftDOM (void (((js_formData ((Types.toBody self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"json\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"json\"](), $c); })"
         js_json :: Body -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Request/json MDN Body.json documentation>
 json :: (MonadDOM m, IsBody self) => self -> m JSVal
@@ -66,7 +66,7 @@ json self = liftDOM (((js_json ((Types.toBody self))) >>= checkPromiseResult))
 json_ :: (MonadDOM m, IsBody self) => self -> m ()
 json_ self = liftDOM (void (((js_json ((Types.toBody self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"text\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"text\"](), $c); })"
         js_text :: Body -> IO (JSVal, JSString)
 -- | <https://developer.mozilla.org/docs/Web/API/Request/text MDN Body.text documentation>
 text :: (MonadDOM m, IsBody self, FromJSString result) => self -> m result

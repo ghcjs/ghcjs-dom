@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"createSyncAccessHandle\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"createSyncAccessHandle\"](), $c); })"
         js_createSyncAccessHandle :: FileSystemFileHandle -> IO (JSVal, FileSystemSyncAccessHandle)
 -- | <https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle/createSyncAccessHandle MDN FileSystemFileHandle.createSyncAccessHandle documentation>
 createSyncAccessHandle :: (MonadDOM m) => FileSystemFileHandle -> m FileSystemSyncAccessHandle
@@ -26,7 +26,7 @@ createSyncAccessHandle self = liftDOM (((js_createSyncAccessHandle (self)) >>= c
 createSyncAccessHandle_ :: (MonadDOM m) => FileSystemFileHandle -> m ()
 createSyncAccessHandle_ self = liftDOM (void (((js_createSyncAccessHandle (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"createWritable\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"createWritable\"]($2), $c); })"
         js_createWritable :: FileSystemFileHandle -> JSVal -> IO (JSVal, FileSystemWritableFileStream)
 -- | <https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle/createWritable MDN FileSystemFileHandle.createWritable documentation>
 createWritable :: (MonadDOM m) => FileSystemFileHandle -> Maybe FileSystemCreateWritableOptions -> m FileSystemWritableFileStream
@@ -36,7 +36,7 @@ createWritable self options = liftDOM ((((P.maybe (P.return jsUndefined) toJSVal
 createWritable_ :: (MonadDOM m) => FileSystemFileHandle -> Maybe FileSystemCreateWritableOptions -> m ()
 createWritable_ self options = liftDOM (void ((((P.maybe (P.return jsUndefined) toJSVal options) >>= \a2' -> js_createWritable (self) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getFile\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getFile\"](), $c); })"
         js_getFile :: FileSystemFileHandle -> IO (JSVal, File)
 -- | <https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle/getFile MDN FileSystemFileHandle.getFile documentation>
 getFile :: (MonadDOM m) => FileSystemFileHandle -> m File

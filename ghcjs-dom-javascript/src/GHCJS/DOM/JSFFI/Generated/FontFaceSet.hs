@@ -52,7 +52,7 @@ delete self font = liftDOM ((js_delete (self) (font)))
 delete_ :: (MonadDOM m) => FontFaceSet -> FontFace -> m ()
 delete_ self font = liftDOM (void ((js_delete (self) (font))))
 
-foreign import javascript interruptible "(($1, $2, $3, $c) => { return $1[\"load\"]($2, $3).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $3, $c) => { h$dom$awaitPromise($1[\"load\"]($2, $3), $c); })"
         js_load :: FontFaceSet -> JSString -> (Optional JSString) -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/FontFaceSet/load MDN FontFaceSet.load documentation>
 load :: (MonadDOM m, ToJSString font, ToJSString text) => FontFaceSet -> font -> Maybe text -> m [FontFace]
@@ -62,7 +62,7 @@ load self font text = liftDOM ((((js_load (self) (toJSString font) (toOptionalJS
 load_ :: (MonadDOM m, ToJSString font, ToJSString text) => FontFaceSet -> font -> Maybe text -> m ()
 load_ self font text = liftDOM (void (((js_load (self) (toJSString font) (toOptionalJSString text)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"ready\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"ready\"], $c); })"
         js_getReady :: FontFaceSet -> IO (JSVal, FontFaceSet)
 -- | <https://developer.mozilla.org/docs/Web/API/FontFaceSet/ready MDN FontFaceSet.ready documentation>
 getReady :: (MonadDOM m) => FontFaceSet -> m FontFaceSet

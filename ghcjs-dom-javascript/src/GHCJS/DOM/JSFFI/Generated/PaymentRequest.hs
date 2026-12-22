@@ -22,13 +22,13 @@ foreign import javascript safe "(($1, $2, $3) => { return new globalThis[\"Payme
 newPaymentRequest :: (MonadDOM m) => [PaymentMethodData] -> PaymentDetailsInit -> Maybe PaymentOptions -> m PaymentRequest
 newPaymentRequest methodData details options = liftDOM (((toJSVal methodData) >>= \a1' -> (P.maybe (P.return jsUndefined) toJSVal options) >>= \a3' -> js_newPaymentRequest a1' (details) a3'))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"abort\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"abort\"](), $c); })"
         js_abort :: PaymentRequest -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/PaymentRequest/abort MDN PaymentRequest.abort documentation>
 abort :: (MonadDOM m) => PaymentRequest -> m ()
 abort self = liftDOM (void (((js_abort (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"canMakePayment\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"canMakePayment\"](), $c); })"
         js_canMakePayment :: PaymentRequest -> IO (JSVal, Bool)
 -- | <https://developer.mozilla.org/docs/Web/API/PaymentRequest/canMakePayment MDN PaymentRequest.canMakePayment documentation>
 canMakePayment :: (MonadDOM m) => PaymentRequest -> m Bool
@@ -38,7 +38,7 @@ canMakePayment self = liftDOM (((js_canMakePayment (self)) >>= checkPromiseResul
 canMakePayment_ :: (MonadDOM m) => PaymentRequest -> m ()
 canMakePayment_ self = liftDOM (void (((js_canMakePayment (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"show\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"show\"]($2), $c); })"
         js_show :: PaymentRequest -> JSVal -> IO (JSVal, PaymentResponse)
 -- | <https://developer.mozilla.org/docs/Web/API/PaymentRequest/show MDN PaymentRequest.show documentation>
 show :: (MonadDOM m) => PaymentRequest -> Maybe JSVal -> m PaymentResponse

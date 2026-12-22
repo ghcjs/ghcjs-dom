@@ -16,7 +16,7 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"getPorts\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"getPorts\"](), $c); })"
         js_getPorts :: Serial -> IO (JSVal, JSVal)
 -- | <https://developer.mozilla.org/docs/Web/API/Serial/getPorts MDN Serial.getPorts documentation>
 getPorts :: (MonadDOM m) => Serial -> m [SerialPort]
@@ -26,7 +26,7 @@ getPorts self = liftDOM ((((js_getPorts (self)) >>= checkPromiseResult) >>= from
 getPorts_ :: (MonadDOM m) => Serial -> m ()
 getPorts_ self = liftDOM (void (((js_getPorts (self)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"requestPort\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"requestPort\"]($2), $c); })"
         js_requestPort :: Serial -> JSVal -> IO (JSVal, SerialPort)
 -- | <https://developer.mozilla.org/docs/Web/API/Serial/requestPort MDN Serial.requestPort documentation>
 requestPort :: (MonadDOM m) => Serial -> Maybe SerialPortRequestOptions -> m SerialPort

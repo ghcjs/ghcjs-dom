@@ -16,13 +16,13 @@ import qualified GHCJS.DOM.Types as Types
 import GHCJS.DOM.EventTargetClosures (EventName, unsafeEventName, unsafeEventNameAsync)
 import GHCJS.DOM.JSFFI.Generated.Enums
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"generateKeyFrame\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"generateKeyFrame\"]($2), $c); })"
         js_generateKeyFrame :: RTCRtpScriptTransformer -> (Optional JSString) -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCRtpScriptTransformer/generateKeyFrame MDN RTCRtpScriptTransformer.generateKeyFrame documentation>
 generateKeyFrame :: (MonadDOM m, ToJSString rid) => RTCRtpScriptTransformer -> Maybe rid -> m ()
 generateKeyFrame self rid = liftDOM (void (((js_generateKeyFrame (self) (toOptionalJSString rid)) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"sendKeyFrameRequest\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"sendKeyFrameRequest\"](), $c); })"
         js_sendKeyFrameRequest :: RTCRtpScriptTransformer -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/RTCRtpScriptTransformer/sendKeyFrameRequest MDN RTCRtpScriptTransformer.sendKeyFrameRequest documentation>
 sendKeyFrameRequest :: (MonadDOM m) => RTCRtpScriptTransformer -> m ()

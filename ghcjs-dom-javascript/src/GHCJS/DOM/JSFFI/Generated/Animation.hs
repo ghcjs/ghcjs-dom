@@ -152,13 +152,13 @@ foreign import javascript unsafe "(($1) => { return $1[\"pending\"]; })"
 getPending :: (MonadDOM m, IsAnimation self) => self -> m Bool
 getPending self = liftDOM ((js_getPending ((Types.toAnimation self))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"ready\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"ready\"], $c); })"
         js_getReady :: Animation -> IO (JSVal, Animation)
 -- | <https://developer.mozilla.org/docs/Web/API/Animation/ready MDN Animation.ready documentation>
 getReady :: (MonadDOM m, IsAnimation self) => self -> m Animation
 getReady self = liftDOM (((js_getReady ((Types.toAnimation self))) >>= checkPromiseResult))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"finished\"].then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"finished\"], $c); })"
         js_getFinished :: Animation -> IO (JSVal, Animation)
 -- | <https://developer.mozilla.org/docs/Web/API/Animation/finished MDN Animation.finished documentation>
 getFinished :: (MonadDOM m, IsAnimation self) => self -> m Animation

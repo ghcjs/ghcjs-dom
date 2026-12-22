@@ -74,19 +74,19 @@ foreign import javascript safe "(($1) => { return $1[\"pause\"](); })"
 pause :: (MonadDOM m, IsHTMLMediaElement self) => self -> m ()
 pause self = liftDOM (void ((js_pause ((Types.toHTMLMediaElement self)))))
 
-foreign import javascript interruptible "(($1, $c) => { return $1[\"play\"]().then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $c) => { h$dom$awaitPromise($1[\"play\"](), $c); })"
         js_play :: HTMLMediaElement -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/play MDN HTMLMediaElement.play documentation>
 play :: (MonadDOM m, IsHTMLMediaElement self) => self -> m ()
 play self = liftDOM (void (((js_play ((Types.toHTMLMediaElement self))) >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setMediaKeys\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setMediaKeys\"]($2), $c); })"
         js_setMediaKeys :: HTMLMediaElement -> JSVal -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/setMediaKeys MDN HTMLMediaElement.setMediaKeys documentation>
 setMediaKeys :: (MonadDOM m, IsHTMLMediaElement self) => self -> Maybe MediaKeys -> m ()
 setMediaKeys self mediaKeys = liftDOM (void ((((toJSVal mediaKeys) >>= \a2' -> js_setMediaKeys ((Types.toHTMLMediaElement self)) a2') >>= checkPromiseResult)))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"setSinkId\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"setSinkId\"]($2), $c); })"
         js_setSinkId :: HTMLMediaElement -> JSString -> IO (JSVal, ())
 -- | <https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/setSinkId MDN HTMLMediaElement.setSinkId documentation>
 setSinkId :: (MonadDOM m, IsHTMLMediaElement self, ToJSString sinkId) => self -> sinkId -> m ()

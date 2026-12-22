@@ -64,7 +64,7 @@ foreign import javascript safe "(($1, $2) => { return $1[\"removeRule\"]($2); })
 removeRule :: (MonadDOM m) => CSSStyleSheet -> Maybe Word -> m ()
 removeRule self index = liftDOM (void (((P.maybe (P.return jsUndefined) toJSVal index) >>= \a2' -> js_removeRule (self) a2')))
 
-foreign import javascript interruptible "(($1, $2, $c) => { return $1[\"replace\"]($2).then(function(s) { $c(null, s);}, function(e) { $c(e, null);}); })"
+foreign import javascript interruptible "(($1, $2, $c) => { h$dom$awaitPromise($1[\"replace\"]($2), $c); })"
         js_replace :: CSSStyleSheet -> JSString -> IO (JSVal, CSSStyleSheet)
 -- | <https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/replace MDN CSSStyleSheet.replace documentation>
 replace :: (MonadDOM m, ToJSString text) => CSSStyleSheet -> text -> m CSSStyleSheet
