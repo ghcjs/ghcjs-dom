@@ -10,7 +10,7 @@ using the `jsaddle-dom`, `ghcjs-dom-jsaddle`, `ghcjs-dom-jsffi` and
 
 The best documentation though is for the
 [jsaddle-dom](https://hackage.haskell.org/package/jsaddle-dom)
-package (scroll down to find the modules with doumentation).
+package (scroll down to find the modules with documentation).
 This documentation should be accurate for `ghcjs-dom`
 apart from the module names:
 
